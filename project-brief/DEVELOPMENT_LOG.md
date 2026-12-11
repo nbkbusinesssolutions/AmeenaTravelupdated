@@ -1,0 +1,72 @@
+# Development log
+- 10 Dec 2026 — Migration handoff prepared. Lovable B1 complete, B2 partial, B3–B5 pending. Latest verified draft commit `9e123799a694d19401b5f77f0dedb805485a7412`. No local source code exported by this package. No local build executed yet. See CURRENT_STATE.md.
+
+- 10 Dec 2026 — **Stage A0: Project import, portability and baseline verification**
+  - **Scope**: Stage A0 only (export audit, 35-record parity, Lovable dependency/asset audit, local Bun setup, baseline test/lint/typecheck/build/browser verification, output rate/secret scan, screenshot capture). No redesign or A1 edits performed.
+  - **Baseline / Export verification**:
+    - `node migration-tools/check-export.mjs` exited with code `1`: `MATCH src/routes/fleet.tsx`; `DIFF` on `package.json`, `src/components/ameena/home-sections.tsx`, `src/components/ameena/journey-dock.tsx`, `src/lib/enquiry-context.tsx`, `src/data/ameena-fleet.ts`, `src/styles.css`, `vite.config.ts`, `AGENTS.md` (8 mismatched fingerprints). `Catalogue IDs: 35 unique: 35 rate-like field or value: not detected`.
+    - Manual source inspection confirms the export corresponds to the **partial B2 Lovable checkpoint** (`src/data/ameena-fleet.ts` allowlisted `Vehicle` shape without rates, Roadbook B2 `home-sections.tsx`, `journey-dock.tsx`, `enquiry-context.tsx`, `styles.css`, and all documented B2 source defects in `CURRENT_STATE.md`).
+    - 35-record parity vs `project-brief/FLEET_PRESERVATION.csv`: **35/35 exact matches, 0 diffs** (`wedding: 8`, `selfdrive: 10`, `bus: 3`, `airport: 3`, `corporate: 3`, `bike: 8`).
+    - No `.env*` files present in project root.
+  - **Environment, tests, typecheck, lint, build & output scan**:
+    - Runtime: Node `v24.12.0`, Bun `1.4.5` (`C:\Users\ateeq\.bun\bin\bun.exe`), Git `2.52.0.windows.1`.
+    - `bun install --frozen-lockfile`: **exit 0** (520 packages installed from `bun.lock`).
+    - `bun run test` (`vitest run`): **exit 0** — 3 files, 15/15 tests passed (`enquiry-context.test.ts` 3, `fleet-data.test.ts` 6, `app-routing.test.tsx` 6).
+    - `bunx tsc --noEmit`: **exit 0** (no errors).
+    - `bun run build` (`vite build`): **exit 0** (client, SSR, and Nitro `cloudflare-module` built into `.output/`).
+    - `bun run lint` (`eslint .`): **exit 1** — 257 problems: 248 `prettier/prettier` formatting errors (across `src/*` and `migration-tools/check-export.mjs`) + 9 `react-refresh/only-export-components` warnings (`src/components/ui/*` and `src/lib/enquiry-context.tsx`); 0 non-Prettier lint errors. Left unformatted in A0 to preserve baseline source before A1.
+    - `.output/` scan for rates, source maps, and secrets: 0 `.map` files; 0 real rate/secret leaks (2 benign false positives verified: `.group/day` CSS class in `styles-D_lEmmuu.css` and `"proper href"` JSDoc string in `@tanstack/react-router`).
+  - **Local runtime & browser verification**:
+    - `bun run dev` (`vite dev`): **HTTP 200** on `http://localhost:8080/`.
+    - Browser checks at desktop `1440×900` and mobile `390×844` on `/`, `/fleet`, `/fleet?category=wedding`, and `/does-not-exist-404`:
+      - `0` browser console errors, `0` horizontal overflow on desktop (`1425px`) and mobile (`375px`).
+      - `/fleet` displays all 35 vehicles; `Wedding & Events` filter updates URL to `?category=wedding` and shows 8 vehicles; `"Swift"` search shows 1 result; `"Details"` dialog opens and closes on `Escape`; mobile `Quick contact` bar hides while hero actions are visible and appears on scroll; no pricing text rendered anywhere.
+      - **Broken images**: **15/15 `<img>` broken on `/` and 37/37 `<img>` broken on `/fleet`** because all 32 `.asset.json` descriptors point to `/__l5e/assets-v1/...` and return HTTP `404` locally.
+      - **Other baseline UI defects observed**: desktop `.desktop-nav` `Fleet` link (`<a>`) is top-aligned vs `<button>` items; `/does-not-exist-404` `"Go home"` button renders dark text on dark green background (`a { color: inherit }` overriding `.text-primary-foreground`); plus B2 defects already registered in `CURRENT_STATE.md`.
+    - `bun run preview` (`vite preview` on `http://localhost:4173/`): **HTTP 500** on `/` and `/fleet` (`ERR_MODULE_NOT_FOUND: Cannot find module '.../dist/server/server.js'`) because Nitro (`preset: cloudflare-module`) outputs to `.output/` only during `vite build` and does not hook `vite preview`.
+  - **Baseline screenshots captured** (`project-brief/visuals/baseline/`):
+    - `home-1440-baseline.png`, `home-1440-services-baseline.png`, `home-1440-featured-baseline.png`, `home-1440-footer-baseline.png`
+    - `home-390-baseline.png`, `home-390-scrolled-baseline.png`
+    - `fleet-1440-baseline.png`, `fleet-390-baseline.png`, `not-found-404-1440-baseline.png`
+  - **Asset ledger (32 Lovable descriptors + 1 local favicon)**:
+    - Local binary verified: `public/favicon.png` (PNG, `64×64`, 5,606 bytes; rights/brand confirmation pending owner).
+    - Missing binaries (32 descriptors under `src/assets/ameena/*.asset.json`, all pointing to `/__l5e/assets-v1/...`, status **MISSING LOCAL BINARY / HTTP 404 locally**, subject/rights/dimensions unverified until owner supplies originals):
+      - `hero-car.asset.json` -> `ameena-hero-car.jpg` (`image/jpeg`, 209,255 B)
+      - `logo.asset.json` -> `ameena-logo.webp` (`image/webp`, 100,490 B)
+      - `self-drive-car.asset.json` -> `ameena-self-drive-car.jpg` (`image/jpeg`, 70,187 B)
+      - `wedding-car.asset.json` -> `ameena-wedding-car.jpg` (`image/jpeg`, 91,464 B)
+      - `coach-bus.asset.json` -> `ameena-coach-bus.jpg` (`image/jpeg`, 118,524 B)
+      - `40-seater-bus.asset.json` -> `ameena-40-seater-bus.webp` (`image/webp`, 61,548 B)
+      - `traveller.asset.json` -> `ameena-traveller.webp` (`image/webp`, 59,874 B)
+      - `audi-luxury-u2014-mythos-black.asset.json` -> `ameena-audi-luxury-u2014-mythos-black.webp` (`image/webp`, 48,682 B)
+      - `bmw-luxury-u2014-alpine-white.asset.json` -> `ameena-bmw-luxury-u2014-alpine-white.webp` (`image/webp`, 38,796 B)
+      - `bmw-u2014-alpine-white.asset.json` -> `ameena-bmw-u2014-alpine-white.webp` (`image/webp`, 50,460 B)
+      - `hyundai-i20-u2014-polar-white.asset.json` -> `ameena-hyundai-i20-u2014-polar-white.webp` (`image/webp`, 43,592 B)
+      - `jaguar-xf-u2014-santorini-black.asset.json` -> `ameena-jaguar-xf-u2014-santorini-black.webp` (`image/webp`, 45,108 B)
+      - `jaguar-xjl-u2014-metallic-emerald-green.asset.json` -> `ameena-jaguar-xjl-u2014-metallic-emerald-green.webp` (`image/webp`, 45,594 B)
+      - `maruti-suzuki-baleno-u2014-nexa-blue.asset.json` -> `ameena-maruti-suzuki-baleno-u2014-nexa-blue.webp` (`image/webp`, 44,778 B)
+      - `maruti-suzuki-ertiga-u2014-splendid-silver.asset.json` -> `ameena-maruti-suzuki-ertiga-u2014-splendid-silver.webp` (`image/webp`, 52,440 B)
+      - `maruti-suzuki-fronx-u2014-arctic-white.asset.json` -> `ameena-maruti-suzuki-fronx-u2014-arctic-white.webp` (`image/webp`, 83,956 B)
+      - `maruti-suzuki-swift-u2014-fire-red.asset.json` -> `ameena-maruti-suzuki-swift-u2014-fire-red.webp` (`image/webp`, 66,334 B)
+      - `maruti-suzuki-xl6-u2014-grandeur-grey.asset.json` -> `ameena-maruti-suzuki-xl6-u2014-grandeur-grey.webp` (`image/webp`, 59,466 B)
+      - `range-rover-evoque-u2014-fuji-white.asset.json` -> `ameena-range-rover-evoque-u2014-fuji-white.webp` (`image/webp`, 62,276 B)
+      - `renault-triber-u2014-metal-mustard.asset.json` -> `ameena-renault-triber-u2014-metal-mustard.webp` (`image/webp`, 61,274 B)
+      - `toyota-fortuner-legender-u2014-dual-tone-white--black.asset.json` -> `ameena-toyota-fortuner-legender-u2014-dual-tone-white--black.webp` (`image/webp`, 55,722 B)
+      - `toyota-fortuner-u2014-white.asset.json` -> `ameena-toyota-fortuner-u2014-white.webp` (`image/webp`, 51,200 B)
+      - `toyota-innova-crysta-u2014-white-pearl-crystal-shin.asset.json` -> `ameena-toyota-innova-crysta-u2014-white-pearl-crystal-shin.webp` (`image/webp`, 68,152 B)
+      - `toyota-innova-u2014-white.asset.json` -> `ameena-toyota-innova-u2014-white.webp` (`image/webp`, 55,462 B)
+      - `harleydavidson.asset.json` -> `ameena-harleydavidson.webp` (`image/webp`, 106,360 B)
+      - `kawasakininjazx-10r.asset.json` -> `ameena-kawasakininjazx-10r.webp` (`image/webp`, 111,882 B)
+      - `kawasakiz800.asset.json` -> `ameena-kawasakiz800.webp` (`image/webp`, 121,694 B)
+      - `kawasakiz900.asset.json` -> `ameena-kawasakiz900.webp` (`image/webp`, 161,972 B)
+      - `ktmrc390.asset.json` -> `ameena-ktmrc390.webp` (`image/webp`, 120,412 B)
+      - `royalenfieldbullet350.asset.json` -> `ameena-royalenfieldbullet350.webp` (`image/webp`, 123,410 B)
+      - `royalenfieldgt650.asset.json` -> `ameena-royalenfieldgt650.webp` (`image/webp`, 104,914 B)
+      - `suzukigsx1300rhayabusa.asset.json` -> `ameena-suzukigsx1300rhayabusa.webp` (`image/webp`, 113,534 B)
+  - **Open blockers & Stage A1 readiness**:
+    1. **Blocker (P0 local assets)**: All 32 image binaries referenced by `src/assets/ameena/*.asset.json` are absent from the exported ZIP and return HTTP 404 locally. Owner must supply original/licensed image files (logo + vehicle/service photos) or authenticated export bytes before visual/asset verification in A1 can complete.
+    2. **Portability issue (`vite preview`)**: `bun run preview` fails locally (HTTP 500) due to Nitro `cloudflare-module` vs TanStack Start preview plugin mismatch (`bun run dev` and `bun run build` both work).
+    3. **Lint baseline**: `bun run lint` fails on Prettier formatting (248 errors) and 9 `react-refresh` warnings; decide before A1 whether to format and ignore `migration-tools/`.
+  - **Next action**: Owner to provide local image assets (or confirm fallback SVG pictograms for A1 visual pass) and approve proceeding to **Stage A1** (finish B2 Roadbook homepage & art direction).
+
+Append each milestone: date, scope, baseline/commit, changed files, commands and real results, screenshot paths, significant defects, decisions/assumptions, open blockers, next action. Never log commercial rates or private customer data.
