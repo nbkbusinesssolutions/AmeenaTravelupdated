@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { vehicles, categories, type Vehicle } from "@/data/ameena-fleet";
+import { BRAND_ASSETS, resolveFleetAsset, SERVICE_ASSETS } from "@/lib/ameena-assets";
 
-// Data parity test for Phase 05 Batch B1: confirms the public fleet catalogue
-// keeps all 35 original vehicles and their non-sensitive fields, and that no
-// rental rate/unit field exists anywhere on the public data objects.
+// Data parity test for Phase 05 Batch B1 / Stage A1: confirms the public fleet
+// catalogue keeps all 35 original vehicles and their non-sensitive fields, that
+// all local asset mappings resolve cleanly without Lovable runtime URLs, and
+// that no rental rate/unit field exists anywhere on the public data objects.
 const EXPECTED_COUNTS: Record<Exclude<Vehicle["category"], never>, number> = {
   wedding: 8,
   selfdrive: 10,
@@ -58,6 +60,20 @@ describe("Public fleet data (Phase 05 Batch B1 sanitation)", () => {
       expect(vehicle.seats).toBeGreaterThan(0);
       expect(vehicle.transmission).toBeTruthy();
       expect(vehicle.description).toBeTruthy();
+    }
+  });
+
+  it("maps every vehicle, service, and brand asset to local paths without Lovable runtime URLs", () => {
+    expect(BRAND_ASSETS.logo.localPath).toMatch(/^\/images\/brand\//);
+    expect(BRAND_ASSETS.hero.localPath).toMatch(/^\/images\/hero\//);
+    for (const key of Object.keys(EXPECTED_COUNTS) as Array<keyof typeof EXPECTED_COUNTS>) {
+      expect(SERVICE_ASSETS[key].localPath).toMatch(/^\/images\/services\//);
+    }
+    for (const vehicle of vehicles) {
+      expect(vehicle.image).toMatch(/^\/images\/fleet\//);
+      expect(vehicle.image).not.toContain("/__l5e/");
+      const resolved = resolveFleetAsset(vehicle.image, vehicle.type, vehicle.category);
+      expect(resolved.descriptorPath).toMatch(/^src\/assets\/ameena\/.*\.asset\.json$/);
     }
   });
 });

@@ -69,4 +69,35 @@
     3. **Lint baseline**: `bun run lint` fails on Prettier formatting (248 errors) and 9 `react-refresh` warnings; decide before A1 whether to format and ignore `migration-tools/`.
   - **Next action**: Owner to provide local image assets (or confirm fallback SVG pictograms for A1 visual pass) and approve proceeding to **Stage A1** (finish B2 Roadbook homepage & art direction).
 
+- 10 Dec 2026 — **Stage A1: Homepage Creative Development & Implementation (Roadbook)**
+  - **Scope**: Stage A1 only (local asset architecture, Roadbook graphic/motion system, Inter typography consolidation, 10-block responsive homepage, baseline nav/404/dock defect fixes, 7-viewport browser QC). Stopped before Stage A2 (`/fleet` full filter/detail/service routes).
+  - **Baseline checkpoint**: `55530eb` (`chore(a0): baseline checkpoint from Lovable B2 export`). Confirmed all 8 `check-export.mjs` DIFFs in A0 were solely a single trailing `\n` added during export (stripping trailing newline yields exact expected FNV-1a hashes for all 8 files).
+  - **Changed / added files**:
+    - `src/lib/ameena-assets.ts` (centralized typed local asset registry mapping all 32 `.asset.json` descriptors + brand/editorial slots to `/images/...` without `/__l5e/` dependencies)
+    - `src/components/ameena/roadbook-graphics.tsx` (`RoadbookBrandEmblem`, `RoadbookVehicleIllustration`, `RoadbookHeroStage`, `RoadbookLocalGraphic`, `AssetMedia` graceful `<img>` / fallback loader)
+    - `src/data/ameena-fleet.ts` (updated `image` paths to local `/images/fleet/...` via `FLEET_ASSETS`; all 35 exact IDs, specs, categories, descriptions, and features preserved; 0 pricing fields)
+    - `src/components/ameena/site-chrome.tsx` (aligned desktop `Fleet` link with nav buttons, switched off-page anchor jump from `window.location.assign` to TanStack Router `navigate` + reduced-motion-safe scroll, refined 3-column Phase 04 footer, carried enquiry dates in `MobileContactBar`)
+    - `src/components/ameena/journey-dock.tsx` (`44px+` inputs/selects, `16px` font, IST date validation on submit with `role="alert"` inline errors + `aria-invalid`/`aria-describedby`/focus management, `EnquiryProvider` hydration, dynamic return date field)
+    - `src/components/ameena/home-sections.tsx` (10-block Roadbook homepage: 5/7 Hero + stage, Journey Dock, asymmetric Service Index mosaic without opaque overlay occlusion, Featured Fleet 6 desktop / 4 mobile with filled `Request quote` + `Details`, New Malakpet local proof, 4-step dark Process rail with one-time IntersectionObserver trigger, native `<details>` FAQ, Closing CTA)
+    - `src/routes/__root.tsx` (consolidated Google Fonts to `Inter:opsz,wght@14..32,400..700`, fixed 404/Error recovery page contrast)
+    - `src/routes/index.tsx`, `src/routes/fleet.tsx` (metadata update; `fleet.tsx` cards & detail sheet switched to `AssetMedia` for zero broken images)
+    - `src/styles.css` (`@layer base` reset fix, Phase 04 tokens/scale, independent 7-breakpoint responsive layout, CSS-first motion & `prefers-reduced-motion`)
+    - `src/test/fleet-data.test.ts` (added local asset resolution + zero-`/__l5e/` test)
+    - `public/images/{brand,hero,fleet,services,editorial}/.gitkeep`, `project-brief/IMAGE_REQUIREMENTS.md`, `project-brief/A1_IMPLEMENTATION_REPORT.md`
+  - **Commands & real results**:
+    - `bunx tsc --noEmit`: **exit 0**.
+    - `bun run test` (`vitest run`): **exit 0** (3 files, 16/16 tests passed).
+    - `bunx eslint src/components/ameena src/data src/lib/ameena-assets.ts src/routes src/test/fleet-data.test.ts`: **exit 0** (0 errors, 0 warnings).
+    - Repo-wide `bun run lint` (`eslint .`): **exit 1** — 26 problems (17 pre-existing Prettier errors in `migration-tools/check-export.mjs`, `src/lib/enquiry-context.tsx`, `src/test/app-routing.test.tsx`, `src/test/enquiry-context.test.ts` + 9 `react-refresh/only-export-components` warnings).
+    - `bun run build` (`vite build`): **exit 0** (client, SSR, Nitro `cloudflare-module` in `.output/`).
+    - `.output/` scan: `Build output leaks: 0` (no pricing, no `.map` files, no `/__l5e/`, no secrets).
+  - **Browser QC (`http://localhost:8080/`, `project-brief/visuals/a1/`)**:
+    - Initial QC pass caught mobile header right-edge clipping at `390px`/`360px` and narrow `01 / SELF-DRIVE` artwork on mobile; fixed in `src/styles.css` and re-verified.
+    - Final verified checks across `1440×900`, `1280×800`, `1024×768`, `768×1024`, `390×844`, `360×800`, `320×800`: **0 console errors, 0 broken `<img>` tags, 0 horizontal overflow**, desktop nav aligned (`y = 18.5, h = 44`), mobile headers fit cleanly (`390` quote + menu, `<=375` menu only), Journey Dock dynamic return date + invalid-date alert + `/fleet?category=selfdrive` (10) verified, FAQ `<details>` toggle verified, `/fleet` 35 cards + detail dialog/`Escape` verified, `/does-not-exist-404` high-contrast `Go home` button verified.
+    - Screenshots saved under `project-brief/visuals/a1/` (`home-1440-{top,services,featured,lower,footer}.png`, `home-1280.png`, `home-1024.png`, `home-768.png`, `home-390-{top,services,featured,footer}.png`, `home-360.png`, `home-320.png`, `fleet-1440.png`, `not-found-404.png`).
+  - **Open blockers & next action**:
+    - Owner-supplied photography still pending (`project-brief/IMAGE_REQUIREMENTS.md`); Roadbook SVG placeholders are active until files are dropped into `public/images/`.
+    - `vite preview` fails locally (HTTP 500) due to Nitro `cloudflare-module` vs TanStack Start preview plugin mismatch; hosting adapter choice deferred per rules.
+    - **Next action**: Review Stage A1 screenshots & report, then proceed to **Stage A2** (fleet discovery & dedicated service/detail routes).
+
 Append each milestone: date, scope, baseline/commit, changed files, commands and real results, screenshot paths, significant defects, decisions/assumptions, open blockers, next action. Never log commercial rates or private customer data.

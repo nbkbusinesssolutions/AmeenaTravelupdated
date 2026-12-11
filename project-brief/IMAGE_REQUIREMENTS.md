@@ -1,0 +1,59 @@
+# Ameena Travels — Local Image Requirements Register (Stage A1)
+
+**Status:** Owner photography pending. All runtime components currently load from `src/lib/ameena-assets.ts` with `available: false` and render proportioned Roadbook vector/typographic placeholders (zero broken `<img>` tags, zero `/__l5e/` requests).
+
+To activate any real photograph later:
+1. Place the verified WebP (or fallback JPEG/PNG) file at the exact **Local Path** under `public/`.
+2. Set `available: true` for that entry in `src/lib/ameena-assets.ts`. No page component edits are required.
+
+---
+
+## 1. Brand, Hero, Service & Editorial Slots
+
+| Slot | Local Path | Original Descriptor | Subject | Orientation / Ratio | Min Resolution | Crop / Fit | Placement |
+|---|---|---|---|---|---|---|---|
+| Brand Logo | `public/images/brand/ameena-logo.webp` | `src/assets/ameena/logo.asset.json` | Official Ameena Travels brand mark (light/dark legible) | Square or horizontal lockup (1:1–2:1) | 240 × 240 px+ | `contain`, no distortion | Header & footer (`SiteHeader`, `SiteFooter`) |
+| Hero Primary | `public/images/hero/ameena-hero.webp` | `src/assets/ameena/hero-car.asset.json` | Versatile everyday-to-premium fleet composition (e.g., MPV/SUV + compact car) in clean Hyderabad/architectural light; all wheels & roof visible | Landscape 3:2 (desktop), 5:3 (mobile crop) | 2400 × 1600 px master (1500 × 1000 web) | `cover`, centered, whole vehicles | Homepage Block 2 (`RoadbookHeroStage`) |
+| Service: Self-drive | `public/images/services/service-selfdrive.webp` | `src/assets/ameena/self-drive-car.asset.json` | Verified self-drive hatchback or compact MPV | Landscape 4:3 or 3:2 | 1200 × 800 px+ | `cover`, clear bottom/label separation | Homepage Block 4 (`01 / Self-drive cars`) |
+| Service: Wedding | `public/images/services/service-wedding.webp` | `src/assets/ameena/wedding-car.asset.json` | Verified wedding/event vehicle (decor only if genuine/consented) | Landscape 4:3 | 1200 × 800 px+ | `cover` | Homepage Block 4 (`02 / Wedding & events`) |
+| Service: Airport | `public/images/services/service-airport.webp` | `src/assets/ameena/bmw-luxury-u2014-alpine-white.asset.json` | Verified airport transfer sedan/SUV at neutral pickup zone | Landscape 4:3 | 1200 × 800 px+ | `cover` | Homepage Block 4 (`03 / Airport transfers`) |
+| Service: Corporate | `public/images/services/service-corporate.webp` | `src/assets/ameena/audi-luxury-u2014-mythos-black.asset.json` | Verified executive sedan/SUV in restrained business context | Landscape 4:3 | 1200 × 800 px+ | `cover` | Homepage Block 4 (`04 / Corporate travel`) |
+| Service: Buses | `public/images/services/service-bus.webp` | `src/assets/ameena/coach-bus.asset.json` | Verified mini-bus/coach showing full wheelbase | Landscape 16:10 or 3:2 | 1600 × 1000 px+ | `cover` | Homepage Block 4 (`05 / Buses & coaches`) |
+| Service: Bikes | `public/images/services/service-bike.webp` | `src/assets/ameena/harleydavidson.asset.json` | Verified motorcycle clean 3/4 or side profile | Wide 16:10 | 1200 × 800 px+ | `cover` | Homepage Block 4 (`06 / Motorcycles`) |
+| Local Proof (optional) | `public/images/editorial/new-malakpet-proof.webp` | Planned | Genuine New Malakpet office/fleet/team with consent (keep Roadbook typographic graphic if absent) | Landscape 3:2 (4:3 mobile) | 1600 × 1000 px+ | `cover` | Homepage Block 6 (`RoadbookLocalGraphic`) |
+
+---
+
+## 2. Fleet Vehicle Assets (`public/images/fleet/`, all 27 unique descriptors → 35 vehicle IDs)
+
+All fleet cards use `16:10` neutral `--rb-photo-well` framing, `object-fit: contain`, `8–12%` breathing room, target master `1600 × 1000 px` (minimum `960 × 600 px`), whole vehicle visible without clipped wheels or mirrors. Owner must confirm model variants, shared photos, and rights before publication.
+
+| Asset Key | Local Path | Original Descriptor | Mapped Vehicle IDs | Subject & Notes |
+|---|---|---|---|---|
+| `40-seater-bus` | `public/images/fleet/40-seater-bus.webp` | `src/assets/ameena/40-seater-bus.asset.json` | `bus-40` | 40 Seater Luxury Coach |
+| `audi-luxury-mythos-black` | `public/images/fleet/audi-luxury-mythos-black.webp` | `src/assets/ameena/audi-luxury-u2014-mythos-black.asset.json` | `wedding-audi`, `corp-sedan` | Audi (verify exact model/body & shared use) |
+| `bmw-luxury-alpine-white` | `public/images/fleet/bmw-luxury-alpine-white.webp` | `src/assets/ameena/bmw-luxury-u2014-alpine-white.asset.json` | `airport-sedan` | Airport Sedan (verify exact BMW model) |
+| `bmw-alpine-white` | `public/images/fleet/bmw-alpine-white.webp` | `src/assets/ameena/bmw-u2014-alpine-white.asset.json` | `wedding-bmw` | BMW Wedding Sedan |
+| `harley-davidson` | `public/images/fleet/harley-davidson.webp` | `src/assets/ameena/harleydavidson.asset.json` | `bike-harley` | Harley Davidson Cruiser (verify model) |
+| `hyundai-i20-polar-white` | `public/images/fleet/hyundai-i20-polar-white.webp` | `src/assets/ameena/hyundai-i20-u2014-polar-white.asset.json` | `sd-i20` | Hyundai i20 |
+| `jaguar-xf-santorini-black` | `public/images/fleet/jaguar-xf-santorini-black.webp` | `src/assets/ameena/jaguar-xf-u2014-santorini-black.asset.json` | `wedding-jaguar-xf` | Jaguar XF (Featured card #2) |
+| `jaguar-xjl-emerald-green` | `public/images/fleet/jaguar-xjl-emerald-green.webp` | `src/assets/ameena/jaguar-xjl-u2014-metallic-emerald-green.asset.json` | `wedding-jaguar-xjl` | Jaguar XJL |
+| `kawasaki-ninja-zx10r` | `public/images/fleet/kawasaki-ninja-zx10r.webp` | `src/assets/ameena/kawasakininjazx-10r.asset.json` | `bike-ninja` | Kawasaki Ninja ZX-10R |
+| `kawasaki-z800` | `public/images/fleet/kawasaki-z800.webp` | `src/assets/ameena/kawasakiz800.asset.json` | `bike-z800` | Kawasaki Z800 |
+| `kawasaki-z900` | `public/images/fleet/kawasaki-z900.webp` | `src/assets/ameena/kawasakiz900.asset.json` | `bike-z900` | Kawasaki Z900 |
+| `ktm-rc390` | `public/images/fleet/ktm-rc390.webp` | `src/assets/ameena/ktmrc390.asset.json` | `bike-ktm` | KTM RC 390 |
+| `maruti-baleno-nexa-blue` | `public/images/fleet/maruti-baleno-nexa-blue.webp` | `src/assets/ameena/maruti-suzuki-baleno-u2014-nexa-blue.asset.json` | `sd-baleno` | Maruti Baleno |
+| `maruti-ertiga-splendid-silver` | `public/images/fleet/maruti-ertiga-splendid-silver.webp` | `src/assets/ameena/maruti-suzuki-ertiga-u2014-splendid-silver.asset.json` | `sd-ertiga` | Maruti Ertiga (Featured card #3) |
+| `maruti-fronx-arctic-white` | `public/images/fleet/maruti-fronx-arctic-white.webp` | `src/assets/ameena/maruti-suzuki-fronx-u2014-arctic-white.asset.json` | `sd-fronx` | Maruti Fronx |
+| `maruti-swift-fire-red` | `public/images/fleet/maruti-swift-fire-red.webp` | `src/assets/ameena/maruti-suzuki-swift-u2014-fire-red.asset.json` | `sd-swift` | Maruti Swift (Featured card #1) |
+| `maruti-xl6-grandeur-grey` | `public/images/fleet/maruti-xl6-grandeur-grey.webp` | `src/assets/ameena/maruti-suzuki-xl6-u2014-grandeur-grey.asset.json` | `sd-xl6` | Maruti XL6 |
+| `range-rover-evoque-fuji-white` | `public/images/fleet/range-rover-evoque-fuji-white.webp` | `src/assets/ameena/range-rover-evoque-u2014-fuji-white.asset.json` | `wedding-range-rover`, `corp-suv` | Range Rover Evoque / Corporate SUV (confirm 5 vs 7 seat discrepancy) |
+| `renault-triber-metal-mustard` | `public/images/fleet/renault-triber-metal-mustard.webp` | `src/assets/ameena/renault-triber-u2014-metal-mustard.asset.json` | `sd-triber` | Renault Triber |
+| `royal-enfield-bullet-350` | `public/images/fleet/royal-enfield-bullet-350.webp` | `src/assets/ameena/royalenfieldbullet350.asset.json` | `bike-bullet` | Royal Enfield Bullet 350 (Featured card #6) |
+| `royal-enfield-gt-650` | `public/images/fleet/royal-enfield-gt-650.webp` | `src/assets/ameena/royalenfieldgt650.asset.json` | `bike-gt650` | Royal Enfield GT 650 |
+| `suzuki-hayabusa` | `public/images/fleet/suzuki-hayabusa.webp` | `src/assets/ameena/suzukigsx1300rhayabusa.asset.json` | `bike-hayabusa` | Suzuki Hayabusa |
+| `toyota-fortuner-legender-dual-tone` | `public/images/fleet/toyota-fortuner-legender-dual-tone.webp` | `src/assets/ameena/toyota-fortuner-legender-u2014-dual-tone-white--black.asset.json` | `wedding-legender`, `airport-suv` | Toyota Fortuner Legender / Airport SUV |
+| `toyota-fortuner-white` | `public/images/fleet/toyota-fortuner-white.webp` | `src/assets/ameena/toyota-fortuner-u2014-white.asset.json` | `wedding-fortuner`, `wedding-fortuner-type-3`, `sd-fortuner` | Toyota Fortuner / Type 3 (differentiate Type 3 if distinct stock) |
+| `toyota-innova-crysta-white` | `public/images/fleet/toyota-innova-crysta-white.webp` | `src/assets/ameena/toyota-innova-crysta-u2014-white-pearl-crystal-shin.asset.json` | `sd-innova-crysta` | Toyota Innova Crysta |
+| `toyota-innova-white` | `public/images/fleet/toyota-innova-white.webp` | `src/assets/ameena/toyota-innova-u2014-white.asset.json` | `sd-innova`, `airport-innova` | Toyota Innova / Airport Innova (Featured card #5) |
+| `traveller` | `public/images/fleet/traveller.webp` | `src/assets/ameena/traveller.asset.json` | `bus-12`, `bus-22`, `corp-coach` | 12 Seater Mini Bus (Featured card #4) / 22 Seater / Corporate Coach (differentiate 12 vs 22 photos) |
