@@ -135,4 +135,29 @@
   - `vite preview` local preview adapter incompatibility (`cloudflare-module`) remains unchanged and deferred per hosting rule.
   - **Next action**: Review Stage A2 screenshots & report, then proceed to **Stage A3** (unified 2-step `/enquiry` quotation workflow).
 
+## Stage A3 — Intelligent Quotation, Customer Experience & Conversion Engine (2026-12-11)
+- **Baseline commit**: `3334eb6` (`feat(a2): implement fleet catalogue, 35 vehicle pages, and six service experiences`). No remote pushes or deployments performed.
+- **Changed / added files**:
+  - `src/lib/enquiry-schema.ts` (typed per-service `EnquiryDraft`, `reconcileCategorySwitch`, `Asia/Kolkata` calendar & same-day/current-time validation, plain-language summary items, `formatEnquiryMessage`, `buildWhatsappHrefFromDraft`)
+  - `src/lib/enquiry-context.tsx` (refactored `EnquiryProvider` to a single atomic `useReducer` managing `draft`, `step`, `intent`, `reconcileNotice`, airport direction, and corporate schedule across routes without `setState`-during-render warnings)
+  - `src/components/ameena/enquiry-experience.tsx` (`EnquiryExperience` two-stage consultation flow: Step 1 service-specific requirements with accessible inline/summary errors & focus routing; Step 2 review with summary-first mobile layout, WhatsApp href/same-tab fallback, clipboard copy status, telephone fallback, and edit/return state retention)
+  - `src/routes/enquiry.tsx` + regenerated `src/routeTree.gen.ts` (`/enquiry` route with sanitized `?vehicle`, `?service`, `?intent` entry modes and `noindex` head metadata)
+  - `src/components/ameena/site-chrome.tsx`, `src/components/ameena/home-sections.tsx`, `src/components/ameena/vehicle-card.tsx`, `src/components/ameena/vehicle-detail.tsx`, `src/routes/fleet/index.tsx`, `src/components/ameena/service-experiences.tsx` (unified every quote & `"Help me choose"` action into `/enquiry` while preserving active vehicle/service/dates/toggles and suppressing `MobileContactBar` on `/enquiry`)
+  - `src/styles.css` (responsive 320px–1440px styles for `/enquiry`, 7/5 desktop sticky summary, mobile Step-2 summary-first order, CSS route connector dot, `padding-bottom` suppression when `MobileContactBar` hidden)
+  - `src/test/{app-routing.test.tsx,enquiry-schema.test.ts,enquiry-render.test.tsx}` (expanded to 6 files / 34 tests including `<StrictMode>` render & console hygiene assertions)
+  - `project-brief/{ENQUIRY_TEST_MATRIX.md,A3_IMPLEMENTATION_REPORT.md,IMAGE_REQUIREMENTS.md}`, `project-brief/visuals/a3/` (11 verified desktop/tablet/mobile screenshots)
+- **Commands & real results**:
+  - `bunx tsc --noEmit`: **exit 0**.
+  - `bun run test` (`vitest run`): **exit 0** (6 files, 34/34 tests passed: `fleet-data` 7, `fleet-filters` 5, `enquiry-schema` 6, `enquiry-context` 4, `enquiry-render` 3 StrictMode tests, `app-routing` 9).
+  - `bunx eslint` across all 14 touched Stage A3 `.ts`/`.tsx`/`.css` files: **exit 0** (0 errors; 6 pre-existing/Fast-Refresh & CSS-ignore warnings).
+  - `bun run build` (`vite build`): **exit 0** (client, SSR, Nitro `cloudflare-module` in `.output/`).
+  - Confidentiality scan on `.output/`: **exit 0** (`ZERO_LEAKS_FOUND`).
+- **Browser QC & visual critique (`http://localhost:8080/`, `project-brief/visuals/a3/`)**:
+  - Initial Chromium QA verified all 3 entry modes, invalid ID (`?vehicle=invalid-id-999`) recovery, all 6 domain flows, date/time/same-day validation focus, Step 2 message formatting/WhatsApp URI (`919392554899` inspected without clicking)/clipboard copy/`Edit requirements`, `MobileContactBar` hidden on `/enquiry`, keyboard `Tab` flow, zero broken images, zero pricing leaks, and `0` horizontal overflow across `1440×900`, `1280×800`, `1024×768`, `768×1024`, `390×844`, `360×800`, and `320×800`.
+  - Caught two issues during QA + visual inspection: (1) React dev console `setState-in-render` warning during initial URL hydration and (2) horizontally stretched `<svg>` oval dot in `.rb-enq-progress`. Fixed both (`useReducer` in `EnquiryProvider`, `useEffect` live validation in `EnquiryExperience`, CSS `::after` circular route dot in `src/styles.css`) and confirmed 0 `console.error` calls in StrictMode `enquiry-render.test.tsx`.
+- **Open blockers & next action**:
+  - Live Chromium visual re-capture after the reducer/connector-dot fix hit `RESOURCE_EXHAUSTED (429)` on `browser` (`flash`); awaits user decision on retrying browser verification vs proceeding directly to Stage A4.
+  - Owner photography remains pending (`project-brief/IMAGE_REQUIREMENTS.md`).
+  - **Next action**: Review Stage A3 report & visuals (`project-brief/A3_IMPLEMENTATION_REPORT.md`), optionally re-run Chromium post-fix screenshot check once quota resets, then proceed to **Stage A4**.
+
 Append each milestone: date, scope, baseline/commit, changed files, commands and real results, screenshot paths, significant defects, decisions/assumptions, open blockers, next action. Never log commercial rates or private customer data.

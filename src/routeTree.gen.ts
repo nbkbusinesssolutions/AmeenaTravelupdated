@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EnquiryRouteImport } from './routes/enquiry'
 import { Route as FleetIndexRouteImport } from './routes/fleet/index'
 import { Route as FleetVehicleIdRouteImport } from './routes/fleet/$vehicleId'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
@@ -23,6 +24,11 @@ import { Route as ServicesWeddingRouteImport } from './routes/services/wedding'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnquiryRoute = EnquiryRouteImport.update({
+  id: '/enquiry',
+  path: '/enquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FleetIndexRoute = FleetIndexRouteImport.update({
@@ -74,6 +80,7 @@ const ServicesWeddingRoute = ServicesWeddingRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/enquiry': typeof EnquiryRoute
   '/fleet/$vehicleId': typeof FleetVehicleIdRoute
   '/services/airport-transfers': typeof ServicesAirportTransfersRoute
   '/services/corporate': typeof ServicesCorporateRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/enquiry': typeof EnquiryRoute
   '/fleet/$vehicleId': typeof FleetVehicleIdRoute
   '/services/airport-transfers': typeof ServicesAirportTransfersRoute
   '/services/corporate': typeof ServicesCorporateRoute
@@ -99,6 +107,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/enquiry': typeof EnquiryRoute
   '/fleet/$vehicleId': typeof FleetVehicleIdRoute
   '/services/airport-transfers': typeof ServicesAirportTransfersRoute
   '/services/corporate': typeof ServicesCorporateRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/enquiry'
     | '/fleet/$vehicleId'
     | '/services/airport-transfers'
     | '/services/corporate'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/enquiry'
     | '/fleet/$vehicleId'
     | '/services/airport-transfers'
     | '/services/corporate'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/enquiry'
     | '/fleet/$vehicleId'
     | '/services/airport-transfers'
     | '/services/corporate'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EnquiryRoute: typeof EnquiryRoute
   FleetVehicleIdRoute: typeof FleetVehicleIdRoute
   ServicesAirportTransfersRoute: typeof ServicesAirportTransfersRoute
   ServicesCorporateRoute: typeof ServicesCorporateRoute
@@ -168,6 +181,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enquiry': {
+      id: '/enquiry'
+      path: '/enquiry'
+      fullPath: '/enquiry'
+      preLoaderRoute: typeof EnquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fleet/': {
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EnquiryRoute: EnquiryRoute,
   FleetVehicleIdRoute: FleetVehicleIdRoute,
   ServicesAirportTransfersRoute: ServicesAirportTransfersRoute,
   ServicesCorporateRoute: ServicesCorporateRoute,

@@ -11,28 +11,15 @@ import {
   type ServiceCategory,
   type ServiceDefinition,
 } from "@/lib/ameena-services";
-import { buildEnquiryWhatsappUrl, useEnquiry } from "@/lib/enquiry-context";
+import { useEnquiry } from "@/lib/enquiry-context";
 import { AssetMedia, RoadbookVehicleIllustration } from "@/components/ameena/roadbook-graphics";
 import { VehicleCard } from "@/components/ameena/vehicle-card";
 
-function ServiceSharedGuidance({
-  service,
-  extraNotes,
-}: {
-  service: ServiceDefinition;
-  extraNotes?: string[];
-}) {
-  const { enquiry, selectServiceContext } = useEnquiry();
+function ServiceSharedGuidance({ service }: { service: ServiceDefinition }) {
+  const { selectServiceContext } = useEnquiry();
   const related = service.relatedSlugs
     .map((slug) => getServiceBySlug(slug))
     .filter((item): item is ServiceDefinition => Boolean(item));
-
-  const quoteHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: service.category,
-    intent: "help",
-    ...(extraNotes ? { extraNotes } : {}),
-  });
 
   return (
     <>
@@ -120,16 +107,15 @@ function ServiceSharedGuidance({
             <p>Availability and rental arrangements are confirmed separately by the team.</p>
           </div>
           <div className="rb-closing-actions">
-            <a
+            <Link
               className="button button-primary"
-              href={quoteHref}
-              target="_blank"
-              rel="noreferrer"
+              to="/enquiry"
+              search={{ service: service.category }}
               onClick={() => selectServiceContext(service.category)}
             >
               <MessageCircle size={18} aria-hidden="true" />
               Request a quote
-            </a>
+            </Link>
             <Link
               className="button button-outline"
               to="/fleet"
@@ -145,8 +131,7 @@ function ServiceSharedGuidance({
 }
 
 export function ServiceIndexPage() {
-  const { enquiry } = useEnquiry();
-  const helpHref = buildEnquiryWhatsappUrl({ enquiry, intent: "help" });
+  const { selectHelpContext } = useEnquiry();
 
   return (
     <main id="main-content" className="rb-service-page">
@@ -213,10 +198,15 @@ export function ServiceIndexPage() {
             <p>Share your dates and trip requirement and our team will suggest suitable options.</p>
           </div>
           <div className="rb-closing-actions">
-            <a className="button button-primary" href={helpHref} target="_blank" rel="noreferrer">
+            <Link
+              className="button button-primary"
+              to="/enquiry"
+              search={{ intent: "help" }}
+              onClick={() => selectHelpContext("")}
+            >
               <MessageCircle size={18} aria-hidden="true" />
               Help me choose
-            </a>
+            </Link>
             <a className="button button-outline" href={PHONE_TEL}>
               <Phone size={16} aria-hidden="true" />
               Call the team
@@ -232,19 +222,13 @@ export function ServiceIndexPage() {
 export function SelfDriveServicePage() {
   const service = getServiceByCategory("selfdrive");
   const list = vehicles.filter((v) => v.category === "selfdrive");
-  const { enquiry, selectServiceContext } = useEnquiry();
+  const { selectServiceContext } = useEnquiry();
   const [group, setGroup] = useState<"all" | "compact" | "family">("all");
 
   const visible = list.filter((v) => {
     if (group === "compact") return v.seats <= 5;
     if (group === "family") return v.seats >= 6;
     return true;
-  });
-
-  const helpHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: "selfdrive",
-    intent: "help",
   });
 
   return (
@@ -259,15 +243,14 @@ export function SelfDriveServicePage() {
             <h1>{service.h1}</h1>
             <p className="rb-pagehead-lead">{service.lead}</p>
             <div className="rb-svc-hero-actions">
-              <a
+              <Link
                 className="button button-primary"
-                href={helpHref}
-                target="_blank"
-                rel="noreferrer"
+                to="/enquiry"
+                search={{ service: "selfdrive" }}
                 onClick={() => selectServiceContext("selfdrive")}
               >
                 Request self-drive quote <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
               <Link
                 className="button button-outline"
                 to="/fleet"
@@ -351,13 +334,7 @@ export function WeddingServicePage() {
   const list = vehicles.filter((v) => v.category === "wedding");
   const sedans = list.filter((v) => v.type.toLowerCase().includes("sedan") && v.seats <= 5);
   const suvs = list.filter((v) => !sedans.includes(v));
-  const { enquiry, selectServiceContext } = useEnquiry();
-
-  const quoteHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: "wedding",
-    intent: "help",
-  });
+  const { selectServiceContext } = useEnquiry();
 
   return (
     <main id="main-content" className="rb-service-page rb-svc-wedding">
@@ -371,15 +348,14 @@ export function WeddingServicePage() {
             <h1>{service.h1}</h1>
             <p>{service.lead}</p>
             <div className="rb-svc-hero-actions">
-              <a
+              <Link
                 className="button rb-btn-signal"
-                href={quoteHref}
-                target="_blank"
-                rel="noreferrer"
+                to="/enquiry"
+                search={{ service: "wedding" }}
                 onClick={() => selectServiceContext("wedding")}
               >
                 Plan wedding transport <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
               <Link className="button rb-btn-on-dark" to="/fleet" search={{ category: "wedding" }}>
                 Browse all {list.length} listings
               </Link>
@@ -472,20 +448,8 @@ export function WeddingServicePage() {
 export function AirportTransfersServicePage() {
   const service = getServiceByCategory("airport");
   const list = vehicles.filter((v) => v.category === "airport");
-  const { enquiry, selectServiceContext } = useEnquiry();
-  const [direction, setDirection] = useState<"pickup" | "drop">("pickup");
-
-  const directionNote =
-    direction === "pickup"
-      ? "Direction: Airport pickup (RGIA to Hyderabad city)"
-      : "Direction: Airport drop (Hyderabad city to RGIA)";
-
-  const quoteHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: "airport",
-    intent: "help",
-    extraNotes: [directionNote],
-  });
+  const { draft, selectServiceContext, setAirportDirection } = useEnquiry();
+  const direction = draft.airport.direction;
 
   return (
     <main id="main-content" className="rb-service-page rb-svc-airport">
@@ -505,7 +469,7 @@ export function AirportTransfersServicePage() {
                   type="button"
                   className={`rb-cat-chip ${direction === "pickup" ? "rb-cat-chip-active" : ""}`}
                   aria-pressed={direction === "pickup"}
-                  onClick={() => setDirection("pickup")}
+                  onClick={() => setAirportDirection("pickup")}
                 >
                   Airport pickup (RGIA → City)
                 </button>
@@ -513,22 +477,24 @@ export function AirportTransfersServicePage() {
                   type="button"
                   className={`rb-cat-chip ${direction === "drop" ? "rb-cat-chip-active" : ""}`}
                   aria-pressed={direction === "drop"}
-                  onClick={() => setDirection("drop")}
+                  onClick={() => setAirportDirection("drop")}
                 >
                   Airport drop (City → RGIA)
                 </button>
               </div>
             </div>
             <div className="rb-svc-hero-actions">
-              <a
+              <Link
                 className="button button-primary"
-                href={quoteHref}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => selectServiceContext("airport")}
+                to="/enquiry"
+                search={{ service: "airport" }}
+                onClick={() => {
+                  selectServiceContext("airport");
+                  setAirportDirection(direction);
+                }}
               >
                 Request {direction} quote <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
               <Link className="button button-outline" to="/fleet" search={{ category: "airport" }}>
                 View in catalogue
               </Link>
@@ -572,14 +538,13 @@ export function AirportTransfersServicePage() {
                 vehicle={vehicle}
                 headingLevel="h3"
                 fleetSearch={{ category: "airport" }}
-                extraNotes={[directionNote]}
               />
             ))}
           </div>
         </div>
       </section>
 
-      <ServiceSharedGuidance service={service} extraNotes={[directionNote]} />
+      <ServiceSharedGuidance service={service} />
     </main>
   );
 }
@@ -588,20 +553,8 @@ export function AirportTransfersServicePage() {
 export function CorporateServicePage() {
   const service = getServiceByCategory("corporate");
   const list = vehicles.filter((v) => v.category === "corporate");
-  const { enquiry, selectServiceContext } = useEnquiry();
-  const [schedule, setSchedule] = useState<"one-time" | "recurring">("one-time");
-
-  const scheduleNote =
-    schedule === "one-time"
-      ? "Schedule: One-time business requirement"
-      : "Schedule: Recurring corporate travel arrangement";
-
-  const quoteHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: "corporate",
-    intent: "help",
-    extraNotes: [scheduleNote],
-  });
+  const { draft, selectServiceContext, setCorporateSchedule } = useEnquiry();
+  const schedule = draft.corporate.schedule;
 
   return (
     <main id="main-content" className="rb-service-page rb-svc-corporate">
@@ -621,7 +574,7 @@ export function CorporateServicePage() {
                   type="button"
                   className={`rb-cat-chip ${schedule === "one-time" ? "rb-cat-chip-active" : ""}`}
                   aria-pressed={schedule === "one-time"}
-                  onClick={() => setSchedule("one-time")}
+                  onClick={() => setCorporateSchedule("one-time")}
                 >
                   One-time visit or event
                 </button>
@@ -629,22 +582,24 @@ export function CorporateServicePage() {
                   type="button"
                   className={`rb-cat-chip ${schedule === "recurring" ? "rb-cat-chip-active" : ""}`}
                   aria-pressed={schedule === "recurring"}
-                  onClick={() => setSchedule("recurring")}
+                  onClick={() => setCorporateSchedule("recurring")}
                 >
                   Recurring team schedule
                 </button>
               </div>
             </div>
             <div className="rb-svc-hero-actions">
-              <a
+              <Link
                 className="button button-primary"
-                href={quoteHref}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => selectServiceContext("corporate")}
+                to="/enquiry"
+                search={{ service: "corporate" }}
+                onClick={() => {
+                  selectServiceContext("corporate");
+                  setCorporateSchedule(schedule);
+                }}
               >
                 Discuss corporate travel <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
               <Link
                 className="button button-outline"
                 to="/fleet"
@@ -690,14 +645,13 @@ export function CorporateServicePage() {
                 vehicle={vehicle}
                 headingLevel="h3"
                 fleetSearch={{ category: "corporate" }}
-                extraNotes={[scheduleNote]}
               />
             ))}
           </div>
         </div>
       </section>
 
-      <ServiceSharedGuidance service={service} extraNotes={[scheduleNote]} />
+      <ServiceSharedGuidance service={service} />
     </main>
   );
 }
@@ -706,13 +660,7 @@ export function CorporateServicePage() {
 export function GroupTravelServicePage() {
   const service = getServiceByCategory("bus");
   const list = vehicles.filter((v) => v.category === "bus");
-  const { enquiry, selectServiceContext } = useEnquiry();
-
-  const quoteHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: "bus",
-    intent: "help",
-  });
+  const { selectServiceContext } = useEnquiry();
 
   return (
     <main id="main-content" className="rb-service-page rb-svc-coaches">
@@ -726,15 +674,14 @@ export function GroupTravelServicePage() {
             <h1>{service.h1}</h1>
             <p className="rb-pagehead-lead">{service.lead}</p>
             <div className="rb-svc-hero-actions">
-              <a
+              <Link
                 className="button button-primary"
-                href={quoteHref}
-                target="_blank"
-                rel="noreferrer"
+                to="/enquiry"
+                search={{ service: "bus" }}
                 onClick={() => selectServiceContext("bus")}
               >
                 Request group quotation <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
               <Link className="button button-outline" to="/fleet" search={{ category: "bus" }}>
                 Browse coaches in catalogue
               </Link>
@@ -810,7 +757,7 @@ export function GroupTravelServicePage() {
 export function MotorcyclesServicePage() {
   const service = getServiceByCategory("bike");
   const list = vehicles.filter((v) => v.category === "bike");
-  const { enquiry, selectServiceContext } = useEnquiry();
+  const { selectServiceContext } = useEnquiry();
   const [styleFilter, setStyleFilter] = useState<"all" | "classic" | "sport">("all");
 
   const visible = list.filter((v) => {
@@ -820,12 +767,6 @@ export function MotorcyclesServicePage() {
     if (styleFilter === "sport")
       return t.includes("super") || t.includes("naked") || t.includes("sport");
     return true;
-  });
-
-  const quoteHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: "bike",
-    intent: "help",
   });
 
   return (
@@ -840,15 +781,14 @@ export function MotorcyclesServicePage() {
             <h1>{service.h1}</h1>
             <p>{service.lead}</p>
             <div className="rb-svc-hero-actions">
-              <a
+              <Link
                 className="button rb-btn-signal"
-                href={quoteHref}
-                target="_blank"
-                rel="noreferrer"
+                to="/enquiry"
+                search={{ service: "bike" }}
                 onClick={() => selectServiceContext("bike")}
               >
                 Request motorcycle quote <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
               <Link className="button rb-btn-on-dark" to="/fleet" search={{ category: "bike" }}>
                 Browse all {list.length} bikes
               </Link>

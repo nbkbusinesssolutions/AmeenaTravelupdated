@@ -82,6 +82,22 @@ describe("App routing", () => {
     expect(location.href).toBe("/fleet");
   });
 
+  it("matches the /enquiry route and builds entry mode URLs without PII", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/enquiry").at(-1)?.routeId).toBe("/enquiry");
+
+    expect(router.buildLocation({ to: "/enquiry", search: { vehicle: "sd-swift" } }).href).toBe(
+      "/enquiry?vehicle=sd-swift",
+    );
+    expect(router.buildLocation({ to: "/enquiry", search: { service: "wedding" } }).href).toBe(
+      "/enquiry?service=wedding",
+    );
+    expect(router.buildLocation({ to: "/enquiry", search: { intent: "help" } }).href).toBe(
+      "/enquiry?intent=help",
+    );
+  });
+
   it("falls back to the root 404 boundary for an unknown path", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

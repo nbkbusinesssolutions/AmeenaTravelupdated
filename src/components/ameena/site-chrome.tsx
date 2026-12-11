@@ -3,17 +3,39 @@ import { ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AssetMedia, RoadbookBrandEmblem } from "@/components/ameena/roadbook-graphics";
 import { BRAND_ASSETS } from "@/lib/ameena-assets";
-import { SERVICES } from "@/lib/ameena-services";
+import { getServiceBySlug, SERVICES, type ServiceCategory } from "@/lib/ameena-services";
 import { EMAIL, EMAIL_HREF, MAP_LINK, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/ameena";
-import { enquiryDateLines, useEnquiry } from "@/lib/enquiry-context";
+import { enquiryDateLines, useEnquiry, type Enquiry } from "@/lib/enquiry-context";
+import { getVehicleById } from "@/lib/enquiry-schema";
 
 const baseRequestMessage =
-  "Hello Ameena Travels! 👋\n\nI'd like to request a vehicle. Please share the next steps.";
+  "Hello Ameena Travels, I would like a rental quotation. Please share the next steps.";
 
 const homeAnchors = [
   { label: "How it works", anchor: "how-it-works" },
   { label: "Contact", anchor: "contact" },
 ];
+
+type ChromeEnquirySearch = {
+  vehicle?: string;
+  service?: ServiceCategory;
+};
+
+function resolveChromeEnquirySearch(pathname: string, enquiry: Enquiry): ChromeEnquirySearch {
+  if (pathname.startsWith("/services/")) {
+    const slug = pathname.slice("/services/".length).split("/")[0] ?? "";
+    const matchedService = getServiceBySlug(slug);
+    if (matchedService) return { service: matchedService.category };
+  }
+  if (pathname.startsWith("/fleet/")) {
+    const id = pathname.slice("/fleet/".length).split("/")[0] ?? "";
+    const matchedVehicle = getVehicleById(id);
+    if (matchedVehicle) return { vehicle: matchedVehicle.id };
+  }
+  if (enquiry.vehicleId) return { vehicle: enquiry.vehicleId };
+  if (enquiry.category) return { service: enquiry.category };
+  return {};
+}
 
 function BrandIdentity({ onDark = false }: { onDark?: boolean }) {
   return (
@@ -37,12 +59,11 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { enquiry } = useEnquiry();
+  const { enquiry, setStep } = useEnquiry();
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const dates = enquiryDateLines(enquiry);
-  const quoteHref = whatsappLink(`${baseRequestMessage}${dates ? `\n${dates}` : ""}`);
+  const enquirySearch = resolveChromeEnquirySearch(location.pathname, enquiry);
 
   useEffect(() => {
     const listener = () => setScrolled(window.scrollY > 24);
@@ -105,6 +126,7 @@ export function SiteHeader() {
 
   const isFleetActive = location.pathname.startsWith("/fleet");
   const isServicesActive = location.pathname.startsWith("/services");
+  const isEnquiryActive = location.pathname.startsWith("/enquiry");
 
   return (
     <header className={`site-header ${scrolled ? "site-header-scrolled" : ""}`}>
@@ -142,14 +164,15 @@ export function SiteHeader() {
             <Phone size={15} aria-hidden="true" />
             <span>{PHONE_DISPLAY}</span>
           </a>
-          <a
+          <Link
             className="button button-primary header-quote-btn"
-            href={quoteHref}
-            target="_blank"
-            rel="noreferrer"
+            to="/enquiry"
+            search={enquirySearch}
+            aria-current={isEnquiryActive ? "page" : undefined}
+            onClick={() => setStep(1)}
           >
             Request a quote <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          </Link>
           <button
             ref={menuButtonRef}
             className="menu-toggle"
@@ -181,10 +204,18 @@ export function SiteHeader() {
               {item.label}
             </button>
           ))}
-          <a className="button button-primary" href={quoteHref} target="_blank" rel="noreferrer">
+          <Link
+            className="button button-primary"
+            to="/enquiry"
+            search={enquirySearch}
+            onClick={() => {
+              setOpen(false);
+              setStep(1);
+            }}
+          >
             <MessageCircle size={18} aria-hidden="true" />
             Request a quote
-          </a>
+          </Link>
           <a className="mobile-call" href={PHONE_TEL}>
             <Phone size={17} aria-hidden="true" />
             Call {PHONE_DISPLAY}
@@ -196,9 +227,11 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
-  const { enquiry } = useEnquiry();
+  const location = useLocation();
+  const { enquiry, setStep } = useEnquiry();
   const dates = enquiryDateLines(enquiry);
-  const quoteHref = whatsappLink(`${baseRequestMessage}${dates ? `\n${dates}` : ""}`);
+  const directWhatsappHref = whatsappLink(`${baseRequestMessage}${dates ? `\n${dates}` : ""}`);
+  const enquirySearch = resolveChromeEnquirySearch(location.pathname, enquiry);
 
   return (
     <footer className="site-footer">
@@ -212,7 +245,7 @@ export function SiteFooter() {
             corporate travel, and motorcycles in Hyderabad.
           </p>
           <div className="footer-direct-links">
-            <a href={quoteHref} target="_blank" rel="noreferrer">
+            <a href={directWhatsappHref} target="_blank" rel="noreferrer">
               WhatsApp: {PHONE_DISPLAY}
             </a>
             <a href={PHONE_TEL}>Call: {PHONE_DISPLAY}</a>
@@ -245,6 +278,9 @@ export function SiteFooter() {
             <a href={MAP_LINK} target="_blank" rel="noreferrer">
               Get directions on Google Maps <ArrowUpRight size={14} aria-hidden="true" />
             </a>
+            <Link to="/enquiry" search={enquirySearch} onClick={() => setStep(1)}>
+              Prepare a rental enquiry <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>
@@ -257,9 +293,14 @@ export function SiteFooter() {
 }
 
 export function MobileContactBar() {
-  const { enquiry } = useEnquiry();
-  const dates = enquiryDateLines(enquiry);
-  const quoteHref = whatsappLink(`${baseRequestMessage}${dates ? `\n${dates}` : ""}`);
+  const location = useLocation();
+  const { enquiry, setStep } = useEnquiry();
+
+  if (location.pathname.startsWith("/enquiry")) {
+    return null;
+  }
+
+  const enquirySearch = resolveChromeEnquirySearch(location.pathname, enquiry);
 
   return (
     <nav className="rb-contact-bar" aria-label="Quick contact">
@@ -267,15 +308,15 @@ export function MobileContactBar() {
         <Phone size={17} aria-hidden="true" />
         <span>Call</span>
       </a>
-      <a
+      <Link
         className="rb-contact-bar-action rb-contact-bar-action-primary"
-        href={quoteHref}
-        target="_blank"
-        rel="noreferrer"
+        to="/enquiry"
+        search={enquirySearch}
+        onClick={() => setStep(1)}
       >
         <MessageCircle size={17} aria-hidden="true" />
         <span>Request a quote</span>
-      </a>
+      </Link>
     </nav>
   );
 }

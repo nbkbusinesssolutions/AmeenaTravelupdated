@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Fuel, Settings2, UsersRound } from "lucide-react";
 import { categories, type Vehicle } from "@/data/ameena-fleet";
 import { resolveFleetAsset } from "@/lib/ameena-assets";
-import { buildEnquiryWhatsappUrl, useEnquiry } from "@/lib/enquiry-context";
+import { useEnquiry } from "@/lib/enquiry-context";
 import type { FleetSearch } from "@/lib/fleet-filters";
 import { AssetMedia, RoadbookVehicleIllustration } from "@/components/ameena/roadbook-graphics";
 
@@ -16,24 +16,16 @@ export function VehicleCard({
   vehicle,
   headingLevel = "h2",
   fleetSearch,
-  extraNotes,
   variant = "default",
 }: {
   vehicle: Vehicle;
   headingLevel?: "h2" | "h3";
   fleetSearch?: FleetSearch;
-  extraNotes?: string[];
   variant?: "default" | "featured" | "wide";
 }) {
-  const { enquiry, selectVehicleContext } = useEnquiry();
+  const { selectVehicleContext } = useEnquiry();
   const asset = resolveFleetAsset(vehicle.image, vehicle.type, vehicle.category);
   const serviceName = categoryNameMap.get(vehicle.category) ?? vehicle.category;
-  const quoteHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    vehicle,
-    intent: "vehicle",
-    ...(extraNotes ? { extraNotes } : {}),
-  });
 
   const Heading = headingLevel;
 
@@ -73,15 +65,14 @@ export function VehicleCard({
           </span>
         </p>
         <div className="rb-vehicle-actions">
-          <a
+          <Link
             className="button button-primary rb-vehicle-quote"
-            href={quoteHref}
-            target="_blank"
-            rel="noreferrer"
+            to="/enquiry"
+            search={{ vehicle: vehicle.id }}
             onClick={() => selectVehicleContext(vehicle)}
           >
             Request quote <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          </Link>
           <Link
             className="rb-vehicle-details-link"
             to="/fleet/$vehicleId"

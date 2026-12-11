@@ -12,18 +12,13 @@ import { useEffect, useRef, useState } from "react";
 import type { Vehicle } from "@/data/ameena-fleet";
 import { resolveFleetAsset } from "@/lib/ameena-assets";
 import { getServiceByCategory } from "@/lib/ameena-services";
-import { buildEnquiryWhatsappUrl, useEnquiry } from "@/lib/enquiry-context";
+import { useEnquiry } from "@/lib/enquiry-context";
 import { getRelatedVehicles, type FleetSearch } from "@/lib/fleet-filters";
 import { AssetMedia, RoadbookVehicleIllustration } from "@/components/ameena/roadbook-graphics";
 import { formatTransmission, VehicleCard } from "@/components/ameena/vehicle-card";
 
 export function InvalidVehicleState({ requestedId }: { requestedId: string }) {
-  const { enquiry } = useEnquiry();
-  const helpHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    intent: "help",
-    extraNotes: [`Requested listing ID not found: ${requestedId}`],
-  });
+  const { selectHelpContext } = useEnquiry();
 
   return (
     <main id="main-content" className="rb-status-shell rb-status-inline">
@@ -41,9 +36,14 @@ export function InvalidVehicleState({ requestedId }: { requestedId: string }) {
           <Link to="/fleet" search={{}} className="button button-primary">
             Explore all 35 vehicles
           </Link>
-          <a href={helpHref} target="_blank" rel="noreferrer" className="button button-outline">
+          <Link
+            to="/enquiry"
+            search={{ intent: "help" }}
+            onClick={() => selectHelpContext("")}
+            className="button button-outline"
+          >
             Help me choose
-          </a>
+          </Link>
         </div>
       </div>
     </main>
@@ -51,7 +51,7 @@ export function InvalidVehicleState({ requestedId }: { requestedId: string }) {
 }
 
 export function VehicleDetailView({ vehicle }: { vehicle: Vehicle }) {
-  const { enquiry, selectVehicleContext } = useEnquiry();
+  const { enquiry, selectVehicleContext, selectHelpContext } = useEnquiry();
   const actionsRef = useRef<HTMLDivElement>(null);
   const locationState = useRouterState({
     select: (s) => s.location.state as { fleetSearch?: FleetSearch } | undefined,
@@ -65,17 +65,6 @@ export function VehicleDetailView({ vehicle }: { vehicle: Vehicle }) {
 
   const backSearch: FleetSearch = locationState?.fleetSearch ?? { category: vehicle.category };
   const related = getRelatedVehicles(vehicle, 3);
-
-  const quoteHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    vehicle,
-    intent: "vehicle",
-  });
-  const helpHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: vehicle.category,
-    intent: "help",
-  });
 
   // Hide mobile sticky contact bar while the detail CTA row is on screen.
   useEffect(() => {
@@ -243,19 +232,23 @@ export function VehicleDetailView({ vehicle }: { vehicle: Vehicle }) {
             </p>
 
             <div className="rb-detail-actions" ref={actionsRef}>
-              <a
+              <Link
                 className="button button-primary"
-                href={quoteHref}
-                target="_blank"
-                rel="noreferrer"
+                to="/enquiry"
+                search={{ vehicle: vehicle.id }}
                 onClick={() => selectVehicleContext(vehicle)}
               >
                 <MessageCircle size={17} aria-hidden="true" />
                 Request quote
-              </a>
-              <a className="button button-outline" href={helpHref} target="_blank" rel="noreferrer">
+              </Link>
+              <Link
+                className="button button-outline"
+                to="/enquiry"
+                search={{ service: vehicle.category, intent: "help" }}
+                onClick={() => selectHelpContext(vehicle.category)}
+              >
                 Help me choose
-              </a>
+              </Link>
             </div>
           </div>
         </section>

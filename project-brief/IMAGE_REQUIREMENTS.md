@@ -73,3 +73,9 @@ Stage A2 introduces dedicated vehicle detail pages (`/fleet/$vehicleId`), a `/se
   - Primary detail surface uses `.rb-detail-photo` (`16:10` cars, `4:3` motorcycles via `.rb-detail-photo-bike`, `16:9` buses/coaches via `.rb-detail-photo-coach`, target master `1600 × 1000 px`+ or `1600 × 900 px` for coaches).
   - Multi-image thumbnail strip (`.rb-detail-thumbs`) stays hidden whenever a vehicle only has 0 or 1 confirmed photo.
   - When authentic secondary exterior/interior photos are supplied for a specific vehicle, store them under `public/images/fleet/<asset-key>-2.webp` (etc.) and populate the optional `gallery` array on that entry in `src/lib/ameena-assets.ts` (`16:10` landscape, min `1200 × 750 px` per slide, identical framing rules — never use generic interiors across different models).
+
+---
+
+## 4. Stage A3 Additions — Unified `/enquiry` Summary Thumbnails
+
+Stage A3 introduces `/enquiry` (`src/components/ameena/enquiry-experience.tsx`), whose live summary panel (`.rb-enq-summary-card`) reuses `resolveFleetAsset(...)` inside `.rb-enq-vehicle-thumb` (`96 × 60 px` `16:10` thumbnail well). No separate enquiry-only photographs are required: when verified vehicle assets arrive in `FLEET_ASSETS`, the quotation summary automatically upgrades from compact type illustrations to authentic photos with zero layout changes.

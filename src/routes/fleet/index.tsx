@@ -6,7 +6,7 @@ import { VehicleCard } from "@/components/ameena/vehicle-card";
 import { categories, type Category, vehicles } from "@/data/ameena-fleet";
 import { PHONE_TEL } from "@/lib/ameena";
 import { getServiceByCategory } from "@/lib/ameena-services";
-import { buildEnquiryWhatsappUrl, useEnquiry } from "@/lib/enquiry-context";
+import { useEnquiry } from "@/lib/enquiry-context";
 import {
   buildCompactFleetSearch,
   filterAndSortVehicles,
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/fleet/")({
 function FleetPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/fleet/" });
-  const { enquiry, selectServiceContext, clearDates } = useEnquiry();
+  const { enquiry, selectServiceContext, selectHelpContext, clearDates } = useEnquiry();
 
   const activeCategory = sanitizeCategory(search.category);
   const activeQuery = search.q ?? "";
@@ -243,11 +243,11 @@ function FleetPage() {
   const activeServiceDef =
     activeCategory !== "all" ? getServiceByCategory(activeCategory) : undefined;
 
-  const helpHref = buildEnquiryWhatsappUrl({
-    enquiry,
-    category: activeCategory === "all" ? enquiry.category : activeCategory,
-    intent: "help",
-  });
+  const helpCategory = activeCategory === "all" ? enquiry.category : activeCategory;
+  const helpSearch = {
+    ...(helpCategory ? { service: helpCategory } : {}),
+    intent: "help" as const,
+  };
 
   return (
     <div className="ameena-app">
@@ -522,14 +522,14 @@ function FleetPage() {
                   <button type="button" className="button button-primary" onClick={resetAllFilters}>
                     Clear filters
                   </button>
-                  <a
-                    href={helpHref}
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    to="/enquiry"
+                    search={helpSearch}
+                    onClick={() => selectHelpContext(helpCategory)}
                     className="button button-outline"
                   >
                     Help me choose
-                  </a>
+                  </Link>
                 </div>
               </div>
             )}
@@ -546,10 +546,15 @@ function FleetPage() {
               </p>
             </div>
             <div className="rb-closing-actions">
-              <a className="button button-primary" href={helpHref} target="_blank" rel="noreferrer">
+              <Link
+                className="button button-primary"
+                to="/enquiry"
+                search={helpSearch}
+                onClick={() => selectHelpContext(helpCategory)}
+              >
                 <MessageCircle size={18} aria-hidden="true" />
                 Help me choose
-              </a>
+              </Link>
               <a className="button button-outline" href={PHONE_TEL}>
                 Call the team
               </a>

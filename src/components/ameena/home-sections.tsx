@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { vehicles } from "@/data/ameena-fleet";
 import { BRAND_ASSETS, SERVICE_ASSETS, type AssetBodyType } from "@/lib/ameena-assets";
 import { getServicePath } from "@/lib/ameena-services";
-import { MAP_LINK, whatsappLink } from "@/lib/ameena";
-import { enquiryDateLines, useEnquiry } from "@/lib/enquiry-context";
+import { MAP_LINK } from "@/lib/ameena";
+import { useEnquiry } from "@/lib/enquiry-context";
 import { JourneyDock } from "@/components/ameena/journey-dock";
 import {
   AssetMedia,
@@ -101,7 +101,7 @@ const faqs = [
 ];
 
 export function HomeSections() {
-  const { enquiry, selectServiceContext } = useEnquiry();
+  const { enquiry, selectServiceContext, selectHelpContext, setStep } = useEnquiry();
   const heroActionsRef = useRef<HTMLDivElement>(null);
   const processRef = useRef<HTMLElement>(null);
   const [processRevealed, setProcessRevealed] = useState(false);
@@ -147,10 +147,7 @@ export function HomeSections() {
     return () => observer.disconnect();
   }, []);
 
-  const withDates = (base: string) => {
-    const dates = enquiryDateLines(enquiry);
-    return `${base}${dates ? `\n${dates}` : ""}`;
-  };
+  const enquirySearch = enquiry.category ? { service: enquiry.category } : {};
 
   return (
     <main id="main-content">
@@ -170,16 +167,14 @@ export function HomeSections() {
               <Link className="button button-primary" to="/fleet" search={{}}>
                 Explore vehicles <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <a
+              <Link
                 className="button button-outline"
-                href={whatsappLink(
-                  withDates("Hello Ameena Travels! 👋\n\nI'd like a quote for a vehicle."),
-                )}
-                target="_blank"
-                rel="noreferrer"
+                to="/enquiry"
+                search={enquirySearch}
+                onClick={() => setStep(1)}
               >
                 Get a quote
-              </a>
+              </Link>
             </div>
           </div>
           <RoadbookHeroStage asset={BRAND_ASSETS.hero} />
@@ -296,16 +291,14 @@ export function HomeSections() {
               travel requirements. Share your plans with the team to discuss a suitable rental.
             </p>
             <div className="rb-local-actions">
-              <a
+              <Link
                 className="button button-primary"
-                href={whatsappLink(
-                  withDates("Hello Ameena Travels! 👋\n\nI'd like to discuss a rental."),
-                )}
-                target="_blank"
-                rel="noreferrer"
+                to="/enquiry"
+                search={{ ...enquirySearch, intent: "help" }}
+                onClick={() => selectHelpContext(enquiry.category)}
               >
                 Discuss your rental <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
               <a className="rb-text-link" href={MAP_LINK} target="_blank" rel="noreferrer">
                 <MapPin size={15} aria-hidden="true" />
                 Get directions
@@ -378,17 +371,15 @@ export function HomeSections() {
             <h2 id="closing-title">Have a journey in mind?</h2>
             <p>Share your requirements for a personalised quotation.</p>
           </div>
-          <a
+          <Link
             className="button button-primary"
-            href={whatsappLink(
-              withDates("Hello Ameena Travels! 👋\n\nI'd like to request a quote."),
-            )}
-            target="_blank"
-            rel="noreferrer"
+            to="/enquiry"
+            search={enquirySearch}
+            onClick={() => setStep(1)}
           >
             <MessageCircle size={18} aria-hidden="true" />
             Request a quote
-          </a>
+          </Link>
         </div>
       </section>
     </main>
