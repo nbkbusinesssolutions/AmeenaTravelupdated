@@ -10,43 +10,155 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as FleetRouteImport } from './routes/fleet'
+import { Route as FleetIndexRouteImport } from './routes/fleet/index'
+import { Route as FleetVehicleIdRouteImport } from './routes/fleet/$vehicleId'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ServicesAirportTransfersRouteImport } from './routes/services/airport-transfers'
+import { Route as ServicesCorporateRouteImport } from './routes/services/corporate'
+import { Route as ServicesGroupTravelRouteImport } from './routes/services/group-travel'
+import { Route as ServicesMotorcyclesRouteImport } from './routes/services/motorcycles'
+import { Route as ServicesSelfDriveRouteImport } from './routes/services/self-drive'
+import { Route as ServicesWeddingRouteImport } from './routes/services/wedding'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FleetRoute = FleetRouteImport.update({
-  id: '/fleet',
-  path: '/fleet',
+const FleetIndexRoute = FleetIndexRouteImport.update({
+  id: '/fleet/',
+  path: '/fleet/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FleetVehicleIdRoute = FleetVehicleIdRouteImport.update({
+  id: '/fleet/$vehicleId',
+  path: '/fleet/$vehicleId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesAirportTransfersRoute =
+  ServicesAirportTransfersRouteImport.update({
+    id: '/services/airport-transfers',
+    path: '/services/airport-transfers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesCorporateRoute = ServicesCorporateRouteImport.update({
+  id: '/services/corporate',
+  path: '/services/corporate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesGroupTravelRoute = ServicesGroupTravelRouteImport.update({
+  id: '/services/group-travel',
+  path: '/services/group-travel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesMotorcyclesRoute = ServicesMotorcyclesRouteImport.update({
+  id: '/services/motorcycles',
+  path: '/services/motorcycles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSelfDriveRoute = ServicesSelfDriveRouteImport.update({
+  id: '/services/self-drive',
+  path: '/services/self-drive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesWeddingRoute = ServicesWeddingRouteImport.update({
+  id: '/services/wedding',
+  path: '/services/wedding',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/fleet': typeof FleetRoute
+  '/fleet/$vehicleId': typeof FleetVehicleIdRoute
+  '/services/airport-transfers': typeof ServicesAirportTransfersRoute
+  '/services/corporate': typeof ServicesCorporateRoute
+  '/services/group-travel': typeof ServicesGroupTravelRoute
+  '/services/motorcycles': typeof ServicesMotorcyclesRoute
+  '/services/self-drive': typeof ServicesSelfDriveRoute
+  '/services/wedding': typeof ServicesWeddingRoute
+  '/fleet/': typeof FleetIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/fleet': typeof FleetRoute
+  '/fleet/$vehicleId': typeof FleetVehicleIdRoute
+  '/services/airport-transfers': typeof ServicesAirportTransfersRoute
+  '/services/corporate': typeof ServicesCorporateRoute
+  '/services/group-travel': typeof ServicesGroupTravelRoute
+  '/services/motorcycles': typeof ServicesMotorcyclesRoute
+  '/services/self-drive': typeof ServicesSelfDriveRoute
+  '/services/wedding': typeof ServicesWeddingRoute
+  '/fleet': typeof FleetIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/fleet': typeof FleetRoute
+  '/fleet/$vehicleId': typeof FleetVehicleIdRoute
+  '/services/airport-transfers': typeof ServicesAirportTransfersRoute
+  '/services/corporate': typeof ServicesCorporateRoute
+  '/services/group-travel': typeof ServicesGroupTravelRoute
+  '/services/motorcycles': typeof ServicesMotorcyclesRoute
+  '/services/self-drive': typeof ServicesSelfDriveRoute
+  '/services/wedding': typeof ServicesWeddingRoute
+  '/fleet/': typeof FleetIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fleet'
+  fullPaths:
+    | '/'
+    | '/fleet/$vehicleId'
+    | '/services/airport-transfers'
+    | '/services/corporate'
+    | '/services/group-travel'
+    | '/services/motorcycles'
+    | '/services/self-drive'
+    | '/services/wedding'
+    | '/fleet/'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fleet'
-  id: '__root__' | '/' | '/fleet'
+  to:
+    | '/'
+    | '/fleet/$vehicleId'
+    | '/services/airport-transfers'
+    | '/services/corporate'
+    | '/services/group-travel'
+    | '/services/motorcycles'
+    | '/services/self-drive'
+    | '/services/wedding'
+    | '/fleet'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/fleet/$vehicleId'
+    | '/services/airport-transfers'
+    | '/services/corporate'
+    | '/services/group-travel'
+    | '/services/motorcycles'
+    | '/services/self-drive'
+    | '/services/wedding'
+    | '/fleet/'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  FleetRoute: typeof FleetRoute
+  FleetVehicleIdRoute: typeof FleetVehicleIdRoute
+  ServicesAirportTransfersRoute: typeof ServicesAirportTransfersRoute
+  ServicesCorporateRoute: typeof ServicesCorporateRoute
+  ServicesGroupTravelRoute: typeof ServicesGroupTravelRoute
+  ServicesMotorcyclesRoute: typeof ServicesMotorcyclesRoute
+  ServicesSelfDriveRoute: typeof ServicesSelfDriveRoute
+  ServicesWeddingRoute: typeof ServicesWeddingRoute
+  FleetIndexRoute: typeof FleetIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +170,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fleet': {
-      id: '/fleet'
+    '/fleet/': {
+      id: '/fleet/'
       path: '/fleet'
-      fullPath: '/fleet'
-      preLoaderRoute: typeof FleetRouteImport
+      fullPath: '/fleet/'
+      preLoaderRoute: typeof FleetIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fleet/$vehicleId': {
+      id: '/fleet/$vehicleId'
+      path: '/fleet/$vehicleId'
+      fullPath: '/fleet/$vehicleId'
+      preLoaderRoute: typeof FleetVehicleIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/airport-transfers': {
+      id: '/services/airport-transfers'
+      path: '/services/airport-transfers'
+      fullPath: '/services/airport-transfers'
+      preLoaderRoute: typeof ServicesAirportTransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/corporate': {
+      id: '/services/corporate'
+      path: '/services/corporate'
+      fullPath: '/services/corporate'
+      preLoaderRoute: typeof ServicesCorporateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/group-travel': {
+      id: '/services/group-travel'
+      path: '/services/group-travel'
+      fullPath: '/services/group-travel'
+      preLoaderRoute: typeof ServicesGroupTravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/motorcycles': {
+      id: '/services/motorcycles'
+      path: '/services/motorcycles'
+      fullPath: '/services/motorcycles'
+      preLoaderRoute: typeof ServicesMotorcyclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/self-drive': {
+      id: '/services/self-drive'
+      path: '/services/self-drive'
+      fullPath: '/services/self-drive'
+      preLoaderRoute: typeof ServicesSelfDriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/wedding': {
+      id: '/services/wedding'
+      path: '/services/wedding'
+      fullPath: '/services/wedding'
+      preLoaderRoute: typeof ServicesWeddingRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +238,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  FleetRoute: FleetRoute,
+  FleetVehicleIdRoute: FleetVehicleIdRoute,
+  ServicesAirportTransfersRoute: ServicesAirportTransfersRoute,
+  ServicesCorporateRoute: ServicesCorporateRoute,
+  ServicesGroupTravelRoute: ServicesGroupTravelRoute,
+  ServicesMotorcyclesRoute: ServicesMotorcyclesRoute,
+  ServicesSelfDriveRoute: ServicesSelfDriveRoute,
+  ServicesWeddingRoute: ServicesWeddingRoute,
+  FleetIndexRoute: FleetIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

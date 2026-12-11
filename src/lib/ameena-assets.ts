@@ -37,6 +37,8 @@ export type LocalAssetEntry = {
   localPath: string;
   /** Flip to `true` once the verified local image file is placed at `localPath`. */
   available: boolean;
+  /** Optional verified gallery images (only shown when length > 1). */
+  gallery?: { localPath: string; alt: string; width: number; height: number }[];
   /** Original Lovable descriptor path preserved as migration reference. */
   descriptorPath: string;
   originalFilename: string;

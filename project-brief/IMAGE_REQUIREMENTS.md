@@ -57,3 +57,19 @@ All fleet cards use `16:10` neutral `--rb-photo-well` framing, `object-fit: cont
 | `toyota-innova-crysta-white` | `public/images/fleet/toyota-innova-crysta-white.webp` | `src/assets/ameena/toyota-innova-crysta-u2014-white-pearl-crystal-shin.asset.json` | `sd-innova-crysta` | Toyota Innova Crysta |
 | `toyota-innova-white` | `public/images/fleet/toyota-innova-white.webp` | `src/assets/ameena/toyota-innova-u2014-white.asset.json` | `sd-innova`, `airport-innova` | Toyota Innova / Airport Innova (Featured card #5) |
 | `traveller` | `public/images/fleet/traveller.webp` | `src/assets/ameena/traveller.asset.json` | `bus-12`, `bus-22`, `corp-coach` | 12 Seater Mini Bus (Featured card #4) / 22 Seater / Corporate Coach (differentiate 12 vs 22 photos) |
+
+---
+
+## 3. Stage A2 Additions — Vehicle Detail Galleries & Service Pages
+
+Stage A2 introduces dedicated vehicle detail pages (`/fleet/$vehicleId`), a `/services` directory index, and six differentiated service pages (`/services/*`). All continue reading exclusively from `src/lib/ameena-assets.ts`:
+
+- **Dedicated Service Heroes (`/services/*`)**:
+  - `Self-Drive` (`/services/self-drive`) & `Airport Transfers` (`/services/airport-transfers`): Reuses `SERVICE_ASSETS.selfdrive` / `SERVICE_ASSETS.airport` in `.rb-svc-hero-well` (`16:10`, min `1600 × 1000 px`, `cover`). Keep clean upper-left caption clearance so `.rb-photo-caption` does not cover key vehicle silhouette details.
+  - `Wedding & Events` (`/services/wedding`): Uses `SERVICE_ASSETS.wedding` inside the dark `#222822` `.rb-svc-editorial-stage` (`16:10`, min `1600 × 1000 px`, `cover`). Prefer crisp evening or clean-lit exterior photography with balanced highlight separation so the image sits naturally against dark charcoal surfaces.
+  - `Motorcycles` (`/services/motorcycles`): Uses `SERVICE_ASSETS.bike` inside `.rb-svc-editorial-stage.rb-svc-bike-stage` (`4:3` ratio, min `1600 × 1200 px`, `cover` or clean studio `contain`). Avoid heavy dark shadows that blend dark tires/frames into `#222822`.
+  - `Corporate` & `Buses & Coaches`: Use data-driven `.rb-svc-corporate-panel` and `.rb-coach-scale` graphics in their heroes rather than extra unverified office/premise photos.
+- **Vehicle Detail Primary Media & Optional Multi-Angle Gallery (`/fleet/$vehicleId`)**:
+  - Primary detail surface uses `.rb-detail-photo` (`16:10` cars, `4:3` motorcycles via `.rb-detail-photo-bike`, `16:9` buses/coaches via `.rb-detail-photo-coach`, target master `1600 × 1000 px`+ or `1600 × 900 px` for coaches).
+  - Multi-image thumbnail strip (`.rb-detail-thumbs`) stays hidden whenever a vehicle only has 0 or 1 confirmed photo.
+  - When authentic secondary exterior/interior photos are supplied for a specific vehicle, store them under `public/images/fleet/<asset-key>-2.webp` (etc.) and populate the optional `gallery` array on that entry in `src/lib/ameena-assets.ts` (`16:10` landscape, min `1200 × 750 px` per slide, identical framing rules — never use generic interiors across different models).

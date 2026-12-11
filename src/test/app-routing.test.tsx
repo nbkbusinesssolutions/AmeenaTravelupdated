@@ -20,7 +20,39 @@ describe("App routing", () => {
 
     const matches = router.matchRoutes("/fleet");
 
-    expect(matches.at(-1)?.routeId).toBe("/fleet");
+    expect(matches.at(-1)?.routeId).toBe("/fleet/");
+  });
+
+  it("matches individual vehicle detail routes (/fleet/$vehicleId)", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/fleet/sd-swift");
+    expect(matches.at(-1)?.routeId).toBe("/fleet/$vehicleId");
+
+    const built = router.buildLocation({
+      to: "/fleet/$vehicleId",
+      params: { vehicleId: "wedding-jaguar-xjl" },
+    });
+    expect(built.href).toBe("/fleet/wedding-jaguar-xjl");
+  });
+
+  it("matches the /services index and all six dedicated service routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/services").at(-1)?.routeId).toBe("/services/");
+
+    const servicePaths = [
+      "/services/self-drive",
+      "/services/wedding",
+      "/services/airport-transfers",
+      "/services/corporate",
+      "/services/group-travel",
+      "/services/motorcycles",
+    ] as const;
+
+    for (const path of servicePaths) {
+      expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
+    }
   });
 
   it("keeps the fleet category query compatible (e.g. ?category=wedding)", () => {
@@ -34,7 +66,10 @@ describe("App routing", () => {
   it("opens an existing fleet listing through the optional vehicle search parameter", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    const location = router.buildLocation({ to: "/fleet", search: { category: "selfdrive", vehicle: "sd-swift" } });
+    const location = router.buildLocation({
+      to: "/fleet",
+      search: { category: "selfdrive", vehicle: "sd-swift" },
+    });
 
     expect(location.href).toBe("/fleet?category=selfdrive&vehicle=sd-swift");
   });

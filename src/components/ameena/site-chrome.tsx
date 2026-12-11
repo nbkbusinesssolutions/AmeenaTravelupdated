@@ -3,25 +3,16 @@ import { ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AssetMedia, RoadbookBrandEmblem } from "@/components/ameena/roadbook-graphics";
 import { BRAND_ASSETS } from "@/lib/ameena-assets";
+import { SERVICES } from "@/lib/ameena-services";
 import { EMAIL, EMAIL_HREF, MAP_LINK, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/ameena";
 import { enquiryDateLines, useEnquiry } from "@/lib/enquiry-context";
 
 const baseRequestMessage =
   "Hello Ameena Travels! 👋\n\nI'd like to request a vehicle. Please share the next steps.";
 
-const homeLinks = [
-  { label: "Services", anchor: "collections" },
+const homeAnchors = [
   { label: "How it works", anchor: "how-it-works" },
   { label: "Contact", anchor: "contact" },
-];
-
-const footerServices = [
-  { id: "selfdrive" as const, label: "Self-drive cars" },
-  { id: "wedding" as const, label: "Wedding & events" },
-  { id: "airport" as const, label: "Airport transfers" },
-  { id: "corporate" as const, label: "Corporate travel" },
-  { id: "bus" as const, label: "Buses & coaches" },
-  { id: "bike" as const, label: "Motorcycles" },
 ];
 
 function BrandIdentity({ onDark = false }: { onDark?: boolean }) {
@@ -113,6 +104,7 @@ export function SiteHeader() {
   };
 
   const isFleetActive = location.pathname.startsWith("/fleet");
+  const isServicesActive = location.pathname.startsWith("/services");
 
   return (
     <header className={`site-header ${scrolled ? "site-header-scrolled" : ""}`}>
@@ -132,7 +124,14 @@ export function SiteHeader() {
           >
             Fleet
           </Link>
-          {homeLinks.map((item) => (
+          <Link
+            to="/services"
+            aria-current={isServicesActive ? "page" : undefined}
+            className={isServicesActive ? "nav-active" : undefined}
+          >
+            Services
+          </Link>
+          {homeAnchors.map((item) => (
             <button key={item.anchor} type="button" onClick={() => void goToSection(item.anchor)}>
               {item.label}
             </button>
@@ -176,7 +175,8 @@ export function SiteHeader() {
           <Link to="/fleet" search={{}}>
             View the fleet
           </Link>
-          {homeLinks.map((item) => (
+          <Link to="/services">All services</Link>
+          {homeAnchors.map((item) => (
             <button key={item.anchor} type="button" onClick={() => void goToSection(item.anchor)}>
               {item.label}
             </button>
@@ -221,9 +221,9 @@ export function SiteFooter() {
         <div>
           <h2>Explore services</h2>
           <div className="footer-links">
-            {footerServices.map((service) => (
-              <Link key={service.id} to="/fleet" search={{ category: service.id }}>
-                {service.label}
+            {SERVICES.map((service) => (
+              <Link key={service.slug} to={service.path}>
+                {service.shortTitle}
               </Link>
             ))}
             <Link to="/fleet" search={{}}>

@@ -100,4 +100,39 @@
     - `vite preview` fails locally (HTTP 500) due to Nitro `cloudflare-module` vs TanStack Start preview plugin mismatch; hosting adapter choice deferred per rules.
     - **Next action**: Review Stage A1 screenshots & report, then proceed to **Stage A2** (fleet discovery & dedicated service/detail routes).
 
+## Stage A2 — Elite Fleet, Vehicle Details & Six Service Experiences (2026-12-11)
+- **Baseline commit**: `2ec3bc9` (`feat(a1): complete Roadbook homepage, local asset registry, and 7-width QC`). No remote pushes or deployments performed.
+- **Changed / added files**:
+  - `src/lib/ameena-services.ts` (canonical metadata, verified copy, planning points, service FAQs, related-service links, and category-to-slug routing for all 6 services)
+  - `src/lib/fleet-filters.ts` (URL query sanitization, category/search/type/fuel/transmission/seats filtering, sorting, pagination constants `9` / `+9`, related vehicle lookup, bike exclusion rules)
+  - `src/lib/enquiry-context.tsx` (extended non-PII `EnquiryProvider` with `vehicleId`, `vehicleName`, `intent`, `selectServiceContext`, `selectVehicleContext`, `clearDates`, and `buildEnquiryWhatsappUrl`)
+  - `src/lib/ameena-assets.ts` (added optional typed `gallery` array on `LocalAssetEntry` for future multi-angle vehicle photos without empty placeholders)
+  - `src/components/ameena/vehicle-card.tsx` (unified Roadbook `VehicleCard` with `"Request quote"` via `buildEnquiryWhatsappUrl`, `"Details"` linking to `/fleet/$vehicleId` with `fleetSearch` router state, and `default`/`featured`/`wide` variants)
+  - `src/components/ameena/vehicle-detail.tsx` (`VehicleDetailView` 7/5 layout, conditional multi-angle thumbnails only when `gallery.length > 1`, `corp-suv` 7-vs-5 seating confirmation caveat, carried `EnquiryProvider` dates, `IntersectionObserver` sticky contact bar coordination, `InvalidVehicleState` recovery card)
+  - `src/components/ameena/service-experiences.tsx` (`ServiceIndexPage` + six differentiated layouts: `SelfDriveServicePage`, `WeddingServicePage`, `AirportTransfersServicePage`, `CorporateServicePage`, `GroupTravelServicePage`, `MotorcyclesServicePage`)
+  - `src/routes/fleet/index.tsx`, `src/routes/fleet/$vehicleId.tsx`, deleted legacy `src/routes/fleet.tsx` (URL-synced catalogue, 9-initial + show-more pagination, mobile collapsible filter drawer, legacy `?vehicle=<id>` redirect)
+  - `src/routes/services/{index,self-drive,wedding,airport-transfers,corporate,group-travel,motorcycles}.tsx`, `src/routeTree.gen.ts`
+  - `src/components/ameena/home-sections.tsx`, `src/components/ameena/site-chrome.tsx` (wired homepage service tiles to `/services/*`, featured fleet `Details` links to `/fleet/$vehicleId`, header `Services` to `/services`, footer links to `/services/*`)
+  - `src/styles.css` (unified `.rb-vehicle-card` rules, removed legacy `.fleet-*` / `.fleet-sheet*` CSS, added responsive A2 styles for catalogue, vehicle detail, and all 6 service layouts, tightened narrow-viewport `h1` wrapping and `.brand` overflow)
+  - `src/test/{app-routing.test.tsx,enquiry-context.test.ts,fleet-filters.test.ts}` (expanded to 4 files / 24 tests)
+  - `project-brief/IMAGE_REQUIREMENTS.md`, `project-brief/A2_IMPLEMENTATION_REPORT.md`, `project-brief/visuals/a2/` (20 verified desktop & mobile screenshots)
+- **Commands & real results**:
+  - `bunx tsc --noEmit`: **exit 0**.
+  - `bun run test` (`vitest run`): **exit 0** (4 files, 24/24 tests passed: `fleet-data` 7, `fleet-filters` 5, `enquiry-context` 4, `app-routing` 8).
+  - `bunx eslint` across all 22 Stage A2 touched/created `.ts`/`.tsx`/`.css` files: **exit 0** (0 errors; 6 warnings: `react-refresh/only-export-components` in `vehicle-card.tsx` & `enquiry-context.tsx` + CSS ignored).
+  - `bun run build` (`vite build`): **exit 0** (client, SSR, Nitro `cloudflare-module` in `.output/`).
+  - Confidentiality scan on `.output/`: **exit 0** (`ZERO_LEAKS_FOUND` — 0 matches for `__l5e`, `lovable.app`, sample rates, or unit rate words).
+- **Browser QC & visual critique (`http://localhost:8080/`, `project-brief/visuals/a2/`)**:
+  - Verified homepage -> `/services/*` tiles, homepage Journey Dock -> `/fleet?category=selfdrive` with `.rb-enquiry-context-bar` carried dates, and Featured `Details` -> `/fleet/$vehicleId`.
+  - Verified `/fleet`: initial `"35 catalogue listings · showing 9"` + `"Show more vehicles"` (`9 -> 18 -> 27 -> 35`), search `"Swift"` (1) & empty `"zzznomatch"` -> `"Clear filters"`, `Bikes 8` hiding seat select and capacity sort options, filtered return (`/fleet?category=selfdrive` -> `/fleet/sd-swift` -> `Back to fleet`), legacy `?category=selfdrive&vehicle=sd-swift` redirect, and mobile `390×844` collapsible `"Filters"` drawer.
+  - Verified all 35 live vehicle `/fleet/$vehicleId` HTTP `200` routes, detailed checks on `sd-swift`, `wedding-jaguar-xjl`, `bus-40`, `bike-bullet`, `corp-suv` (`corp-suv` `.rb-detail-caveat` rendered; 0 empty `.rb-detail-thumb` elements), and `/fleet/does-not-exist` recovery UI.
+  - Verified `/services` + all 6 `/services/*` interactive controls (`Self-Drive` segments, `Airport` pickup/drop CTA + URL update, `Corporate` schedule toggle, `Motorcycles` Cruiser/Sport tabs, `Group Travel` capacity scale).
+  - Visual critique initially caught mid-word `h1` wrapping (`coordinatio\nn.`) in `/services/airport-transfers` and missing `overflow: hidden` on `.brand`; fixed `src/styles.css` (`overflow-wrap: break-word`, `< 375px` `h1 { font-size: 27px }`, `.brand` clipping), rebuilt, and re-verified zero mid-word break & zero overlap across `1440×900`, `1280×800`, `1024×768`, `768×1024`, `390×844`, `360×800`, and `320×800`.
+  - Zero console errors, zero failed requests, zero broken `<img>` tags (all placeholders cleanly active), zero horizontal overflow (`exceedsViewport: false`), zero pricing strings.
+- **Open blockers & next action**:
+  - Owner-supplied photography still pending (`project-brief/IMAGE_REQUIREMENTS.md`).
+  - `prefers-reduced-motion: reduce` could not be runtime-emulated in the built-in webview (`page.emulateMedia()` unsupported); CSS media query verified in `src/styles.css`.
+  - `vite preview` local preview adapter incompatibility (`cloudflare-module`) remains unchanged and deferred per hosting rule.
+  - **Next action**: Review Stage A2 screenshots & report, then proceed to **Stage A3** (unified 2-step `/enquiry` quotation workflow).
+
 Append each milestone: date, scope, baseline/commit, changed files, commands and real results, screenshot paths, significant defects, decisions/assumptions, open blockers, next action. Never log commercial rates or private customer data.

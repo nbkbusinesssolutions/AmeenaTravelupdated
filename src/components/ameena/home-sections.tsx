@@ -1,21 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Fuel,
-  MapPin,
-  MessageCircle,
-  Settings2,
-  UsersRound,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { categories, vehicles } from "@/data/ameena-fleet";
-import {
-  BRAND_ASSETS,
-  resolveFleetAsset,
-  SERVICE_ASSETS,
-  type AssetBodyType,
-} from "@/lib/ameena-assets";
+import { vehicles } from "@/data/ameena-fleet";
+import { BRAND_ASSETS, SERVICE_ASSETS, type AssetBodyType } from "@/lib/ameena-assets";
+import { getServicePath } from "@/lib/ameena-services";
 import { MAP_LINK, whatsappLink } from "@/lib/ameena";
 import { enquiryDateLines, useEnquiry } from "@/lib/enquiry-context";
 import { JourneyDock } from "@/components/ameena/journey-dock";
@@ -25,14 +13,13 @@ import {
   RoadbookLocalGraphic,
   RoadbookVehicleIllustration,
 } from "@/components/ameena/roadbook-graphics";
+import { VehicleCard } from "@/components/ameena/vehicle-card";
 
 const byId = (id: string) => {
   const vehicle = vehicles.find((item) => item.id === id);
   if (!vehicle) throw new Error(`Missing curated vehicle: ${id}`);
   return vehicle;
 };
-
-const categoryLabel = new Map(categories.map((cat) => [cat.id, cat.name]));
 
 const serviceTiles: {
   id: "selfdrive" | "wedding" | "airport" | "corporate" | "bus" | "bike";
@@ -113,12 +100,8 @@ const faqs = [
   },
 ];
 
-function formatTransmission(value: string) {
-  return value === "Auto" ? "Automatic" : value;
-}
-
 export function HomeSections() {
-  const { enquiry } = useEnquiry();
+  const { enquiry, selectServiceContext } = useEnquiry();
   const heroActionsRef = useRef<HTMLDivElement>(null);
   const processRef = useRef<HTMLElement>(null);
   const [processRevealed, setProcessRevealed] = useState(false);
@@ -224,8 +207,8 @@ export function HomeSections() {
               return (
                 <Link
                   key={tile.id}
-                  to="/fleet"
-                  search={{ category: tile.id }}
+                  to={getServicePath(tile.id)}
+                  onClick={() => selectServiceContext(tile.id)}
                   className={`rb-service-tile rb-service-tile-${tile.id}`}
                 >
                   <span className="rb-service-top">
@@ -279,67 +262,14 @@ export function HomeSections() {
             </p>
           </div>
           <div className="rb-featured-grid">
-            {curatedFeatured.map((vehicle) => {
-              const asset = resolveFleetAsset(vehicle.image, vehicle.type, vehicle.category);
-              const serviceName = categoryLabel.get(vehicle.category) ?? vehicle.category;
-              return (
-                <article key={vehicle.id} className="rb-featured-card">
-                  <div className="rb-featured-photo">
-                    <span className="rb-photo-caption">
-                      {asset.available ? vehicle.type : "Type illustration · photo pending"}
-                    </span>
-                    <AssetMedia
-                      asset={asset}
-                      className="rb-featured-img"
-                      fallback={
-                        <RoadbookVehicleIllustration bodyType={asset.bodyType ?? "sedan"} compact />
-                      }
-                    />
-                  </div>
-                  <div className="rb-featured-body">
-                    <span className="rb-featured-type">
-                      {serviceName} · {vehicle.type}
-                    </span>
-                    <h3>{vehicle.name}</h3>
-                    <p className="rb-featured-specs">
-                      <span>
-                        <UsersRound size={14} aria-hidden="true" />
-                        {vehicle.seats} seats
-                      </span>
-                      <span>
-                        <Fuel size={14} aria-hidden="true" />
-                        {vehicle.fuel}
-                      </span>
-                      <span>
-                        <Settings2 size={14} aria-hidden="true" />
-                        {formatTransmission(vehicle.transmission)}
-                      </span>
-                    </p>
-                    <div className="rb-featured-actions">
-                      <a
-                        className="button button-primary rb-featured-quote"
-                        href={whatsappLink(
-                          withDates(
-                            `Hello Ameena Travels! 👋\n\nI'd like a quote for the *${vehicle.name}*.`,
-                          ),
-                        )}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Request quote <ArrowUpRight size={15} aria-hidden="true" />
-                      </a>
-                      <Link
-                        className="rb-featured-details"
-                        to="/fleet"
-                        search={{ category: vehicle.category, vehicle: vehicle.id }}
-                      >
-                        Details
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+            {curatedFeatured.map((vehicle) => (
+              <VehicleCard
+                key={vehicle.id}
+                vehicle={vehicle}
+                headingLevel="h3"
+                variant="featured"
+              />
+            ))}
           </div>
           <p className="rb-featured-note">
             Catalogue specifications are from existing records and remain subject to confirmation.
