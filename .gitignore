@@ -12,6 +12,7 @@ dist
 dist-ssr
 .output
 .netlify
+netlify-drop
 .vinxi
 .tanstack/**
 .nitro
