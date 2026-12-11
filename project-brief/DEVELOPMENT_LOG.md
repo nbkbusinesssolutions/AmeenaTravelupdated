@@ -185,4 +185,26 @@
   - Verified production domain (`VITE_SITE_URL`), final hosting preset, `sitemap.xml`, and real-photo Lighthouse telemetry await Stage A5.
   - **Next action**: Supply approved brand/fleet photography (`project-brief/IMAGE_REQUIREMENTS.md`), confirm Stage A5 deployment host & domain, and proceed to **Stage A5** integration & final launch verification.
 
+## Stage A5 — Production Engineering, Security, Sitemap, Hosting Readiness & Final Gate (2026-12-11)
+- **Baseline commit**: `271a3bd` (`feat(a4): refine creative UI, technical SEO, Node SSR preview, and Stage A4 QA`). No remote pushes, DNS changes, or deployments performed.
+- **Changed / added files**:
+  - `vite.config.ts` & `src/routes/__root.tsx`: replaced `@lovable.dev/vite-tanstack-config` wrapper and `reportLovableError` runtime call with direct Vite 8 + `@tailwindcss/vite` + `@tanstack/react-start/plugin/vite` + `nitro/vite` (`cloudflare-module` default preset) + `@vitejs/plugin-react` + native `resolve.tsconfigPaths: true` and standard `console.error`.
+  - `package.json`: fixed `"preview"` script from incompatible `vite preview` (HTTP 500 `ERR_MODULE_NOT_FOUND dist/server/server.js`) to `"node scripts/preview-node.mjs"`.
+  - `eslint.config.js`: added `"migration-tools"` to `ignores` so repo-wide `bun run lint` (`eslint .`) exits `0` without altering `migration-tools/check-export.mjs`.
+  - `src/lib/seo.ts`, `src/server.ts`, `public/_headers`, `src/test/seo.test.ts`: implemented dynamic `/sitemap.xml` (`44` indexable URLs excluding `/enquiry`), configurable `SITE_URL` / `VITE_SITE_URL` origin, production HTTP security headers (`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `X-DNS-Prefetch-Control`), HTTP `X-Robots-Tag: noindex, nofollow` on `/enquiry`, and immutable `/assets/*` caching.
+  - Deliverables: `project-brief/{A5_PRODUCTION_REPORT,RELEASE_READINESS,HOSTING_GUIDE,DEPLOYMENT_CHECKLIST,MAINTENANCE_GUIDE,SECURITY_AND_PRIVACY_REPORT,SEO_REPORT,PERFORMANCE_REPORT}.md` + 6 production-rendered captures in `project-brief/visuals/a5/`.
+- **Commands & real results (after final edits)**:
+  - `bunx tsc --noEmit`: **exit 0**.
+  - `bun run lint` (`eslint .`): **exit 0** (`0` errors; `11` pre-existing Fast Refresh warnings).
+  - `bun run test` (`vitest run`): **exit 0** (**7 files / 39 tests passed**).
+  - `bun run build`: **exit 0** (`cloudflare-module` `.output/`; `0` source maps).
+  - `NITRO_PRESET=node-server bun run build` -> `node .output/server/index.mjs` (`http://127.0.0.1:4174/`): verified HTTP `200` SSR HTML + security headers across `/`, `/fleet`, `/fleet/sd-swift`, `/fleet/does-not-exist`, `/services/wedding`, `/enquiry` (`X-Robots-Tag: noindex, nofollow`), `/sitemap.xml` (`44` URLs), `/robots.txt`, and HTTP `404` on `/missing-route-404`.
+  - Production Chromium QA (`http://127.0.0.1:4174/`): verified `0` console errors, `0` CSP violations, `Inter` font + hydration HTTP `200`, `0px` overflow (`1440×900`, `390×844`, `320×800`), `/fleet` filters/reset, and `/enquiry` Step 1 -> Step 2 Review -> Copy -> Edit preservation.
+  - Strict confidentiality scan on `.output/`: `ZERO_BRIEF_OR_SOURCEMAP_IN_OUTPUT`, `ZERO_LEAKS_FOUND_IN_OUTPUT`.
+  - `bun audit`: 5 dev/build-only advisories (`cross-spawn`, `minimatch`, `ws`); zero runtime exposure.
+- **Open blockers & next action (P0 Release Gate)**:
+  - **P0**: Owner-supplied photographs (`public/images/*`) remain pending (`0` files).
+  - **P0**: Production domain (`VITE_SITE_URL`) and target hosting platform (`Cloudflare Workers` recommended) await owner approval.
+  - **Next action**: Supply photography per `project-brief/IMAGE_REQUIREMENTS.md`, set `VITE_SITE_URL`, and execute `project-brief/DEPLOYMENT_CHECKLIST.md` on the approved host.
+
 Append each milestone: date, scope, baseline/commit, changed files, commands and real results, screenshot paths, significant defects, decisions/assumptions, open blockers, next action. Never log commercial rates or private customer data.

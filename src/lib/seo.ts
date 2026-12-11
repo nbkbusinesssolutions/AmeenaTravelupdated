@@ -1,4 +1,6 @@
+import { vehicles } from "@/data/ameena-fleet";
 import { EMAIL, PHONE_DISPLAY } from "@/lib/ameena";
+import { SERVICES } from "@/lib/ameena-services";
 
 type MetaEntry =
   { title: string } | { name: string; content: string } | { property: string; content: string };
@@ -7,10 +9,46 @@ type LinkEntry = { rel: string; href: string };
 
 type ScriptEntry = { type: string; children: string };
 
-function getConfiguredBaseUrl(): string | undefined {
-  const raw = import.meta.env["VITE_SITE_URL"] as string | undefined;
+export function getConfiguredBaseUrl(): string | undefined {
+  const procEnv =
+    typeof process !== "undefined" && process.env ? process.env["SITE_URL"] : undefined;
+  const raw = (procEnv || import.meta.env["VITE_SITE_URL"]) as string | undefined;
   if (!raw || !raw.trim()) return undefined;
   return raw.trim().replace(/\/+$/, "");
+}
+
+export function getIndexablePaths(): string[] {
+  return [
+    "/",
+    "/fleet",
+    "/services",
+    ...SERVICES.map((service) => service.path),
+    ...vehicles.map((vehicle) => `/fleet/${vehicle.id}`),
+  ];
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+/**
+ * Generates an XML sitemap across all 44 public indexable pages (/, /fleet, /services,
+ * 6 service routes, and 35 vehicle detail routes). Deliberately excludes /enquiry.
+ */
+export function buildSitemapXml(origin: string): string {
+  const cleanOrigin = origin.replace(/\/+$/, "");
+  const urls = getIndexablePaths()
+    .map(
+      (path) =>
+        `  <url>\n    <loc>${escapeXml(path === "/" ? `${cleanOrigin}/` : `${cleanOrigin}${path}`)}</loc>\n  </url>`,
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
 /**

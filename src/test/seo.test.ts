@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMAIL, PHONE_DISPLAY } from "@/lib/ameena";
 import { SERVICES } from "@/lib/ameena-services";
-import { buildAutoRentalJsonLd, buildSeoHead } from "@/lib/seo";
+import { buildAutoRentalJsonLd, buildSeoHead, buildSitemapXml, getIndexablePaths } from "@/lib/seo";
 
 const PRICE_PATTERN = /(?:\bINR\b|\bRs\.?\b|₹|\bper\s+day\b|\bper\s+km\b|\btariff\b)/i;
 
@@ -61,5 +61,19 @@ describe("SEO head & verified structured data", () => {
       expect(service.metaTitle).not.toMatch(PRICE_PATTERN);
       expect(service.metaDescription).not.toMatch(PRICE_PATTERN);
     }
+  });
+
+  it("builds a valid 44-URL sitemap excluding /enquiry and pricing text", () => {
+    const paths = getIndexablePaths();
+    expect(paths).toHaveLength(44);
+    expect(paths).not.toContain("/enquiry");
+
+    const xml = buildSitemapXml("https://example.invalid");
+    expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
+    expect(xml).toContain("<loc>https://example.invalid/</loc>");
+    expect(xml).toContain("<loc>https://example.invalid/fleet/sd-swift</loc>");
+    expect(xml).toContain("<loc>https://example.invalid/services/motorcycles</loc>");
+    expect(xml).not.toContain("/enquiry");
+    expect(xml).not.toMatch(PRICE_PATTERN);
   });
 });

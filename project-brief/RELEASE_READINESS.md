@@ -1,37 +1,25 @@
-# Ameena Travels — Pre-Release Readiness Assessment (Stage A4 Gate)
+# Ameena Travels — Pre-Release Readiness Assessment (Stage A5 Gate)
 
 Date: 2026-12-11
-Status: **HOLD AT PRE-RELEASE GATE — NOT YET RELEASE-READY FOR PUBLIC LAUNCH**
+Final Pre-Launch Gate: **HOLD AT OWNER APPROVAL GATE — DO NOT DEPLOY LIVE UNTIL P0 ASSETS & HOSTING ARE SUPPLIED**
 
 ---
 
-## 1. Release Gate Summary
+## 1. Readiness Matrix
 
-| Release Gate | Status | Evidence / Blocker |
+| Gate Area | Status | Notes |
 |---|---|---|
-| Core routing & application stability | **PASS** | 15 routes verified (`200` + graceful `404`), 38 Vitest checks pass, `0` console errors in live Chromium pass |
-| 35 vehicle records & 6 service categories | **PASS** | Verified against `FLEET_PRESERVATION.csv` (`35/35`) |
-| Quotation flow & WhatsApp / Phone / Copy fallbacks | **PASS** | All 3 entry modes, 6 domain schemas, `Asia/Kolkata` timing checks, and review/edit round-trip tested |
-| Pricing confidentiality & privacy | **PASS** | `0` rental rates, credentials, or API keys in source, rendered HTML, JSON-LD, or `.output/` bundles |
-| Responsive layout (`320px–1920px`) & accessibility | **PASS** | Zero horizontal overflow across 9 viewports, dark-surface `:focus-visible` contrast fixed, labels/landmarks verified |
-| **Owner-supplied automotive & brand photography** | **BLOCKED (PENDING)** | `public/images/{brand,editorial,fleet,hero,services}/` contain `.gitkeep` only (`0` photographic assets supplied) |
-| **Production hosting target & verified domain** | **PENDING STAGE A5** | Default `cloudflare-module` vs `node-server` (`preview:node`), `VITE_SITE_URL` canonical host, and `sitemap.xml` awaiting hosting decision |
-| **Post-asset Lighthouse & CWV lab/field verification** | **PENDING STAGE A5** | Final `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` checks require authentic optimized `.webp`/`.avif` photography and production host headers |
+| Application code & routing (15 routes + 35 vehicles) | **READY** | Verified in Node SSR (`200`/`404`) and Vitest (`39/39`) |
+| Standalone build without Lovable runtime/build plugins | **READY** | `vite.config.ts` & `__root.tsx` decoupled; `bun run lint/test/build` exit `0` |
+| Pricing confidentiality & privacy | **READY** | `0` rental rates, credentials, or `project-brief` assets in `.output/` |
+| Security headers & `/enquiry` `noindex` enforcement | **READY** | CSP, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `COOP`, `X-Robots-Tag` verified in SSR |
+| XML Sitemap & Schema.org structured data | **READY (Origin Configurable)** | `/sitemap.xml` emits 44 indexable URLs; `VITE_SITE_URL` / `SITE_URL` binds canonical domain |
+| **Owner-supplied vehicle & brand photography (`P0`)** | **BLOCKED** | `0` real photographs in `public/images/*`; temporary type illustrations active |
+| **Final hosting selection & domain DNS (`P0`)** | **PENDING OWNER** | Cloudflare Workers (recommended) or Node SSR ready; zero accounts/DNS touched |
+| **Post-photo Lighthouse / mobile device check (`P2`)** | **PENDING ASSETS** | Targets `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` require final photos + live host |
 
 ---
 
-## 2. Exact Stage A5 Pre-Launch Checklist (Before Deploying Live)
+## 2. Final Verdict
 
-1. **Integrate Owner Photography (`src/lib/ameena-assets.ts` + `public/images/`)**:
-   - Place approved `.webp`/`.jpg` files into `public/images/{brand,hero,fleet,services,editorial}/` following `project-brief/IMAGE_REQUIREMENTS.md`.
-   - Map each asset key cleanly in `src/lib/ameena-assets.ts` (`type: "image"` with explicit `width`, `height`, and verified alt descriptions; keep missing vehicles on clean temporary silhouettes rather than substituting unverified stock).
-   - Visually inspect every integrated vehicle card, service mosaic tile, hero frame, and detail gallery (`/` through `/fleet/$vehicleId`).
-2. **Confirm Hosting Adapter & Environment**:
-   - Confirm whether production deploys on Cloudflare Workers/Pages (`bun run build`, default Nitro `cloudflare-module`) or Node SSR (`NITRO_PRESET=node-server bun run build`, served via `.output/server/index.mjs`).
-   - Configure `VITE_SITE_URL` (e.g. final verified `https://...` domain) at build time so `buildSeoHead` and `buildAutoRentalJsonLd` emit canonical `<link rel="canonical">`, `og:url`, and `url`.
-3. **Search Console & Final SEO Assets**:
-   - Publish `public/sitemap.xml` covering `/`, `/fleet`, `/services`, `/services/*`, and all 35 `/fleet/$vehicleId` URLs (excluding `/enquiry`), and uncomment/add `Sitemap:` in `public/robots.txt`.
-4. **Final Production Smoke Test & Telemetry Baseline**:
-   - Verify HTTP 200 / SSL / security headers / zero broken image requests on the staging deployment.
-   - Capture final desktop & mobile Lighthouse audits (`Performance`, `Accessibility`, `Best Practices`, `SEO`) with authentic photography loaded.
-   - Confirm one controlled internal end-to-end WhatsApp handoff link test with owner sign-off without spamming external numbers.
+All engineering, security, SEO, accessibility, and confidentiality foundations are complete and verified against actual production SSR output. **Final public launch remains blocked strictly on P0 owner inputs**: dropping approved `.webp`/`.jpg` photos into `public/images/` (`src/lib/ameena-assets.ts`), setting `VITE_SITE_URL`, and executing [`DEPLOYMENT_CHECKLIST.md`](./DEPLOYMENT_CHECKLIST.md) on the approved host.
