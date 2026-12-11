@@ -256,7 +256,7 @@ export const vehicles: Vehicle[] = [
     "12 Seater Mini Bus",
     "bus",
     "Mini Bus",
-    "traveller",
+    "traveller-12",
     "Diesel",
     12,
     "Manual",
