@@ -109,6 +109,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Runs before paint: arms motion and hides a repeated intro for this session. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var d=document.documentElement;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("rb-motion");if(sessionStorage.getItem("rb-intro-seen")==="1")d.classList.add("rb-intro-seen");setTimeout(function(){if(!d.hasAttribute("data-rb-hydrated"))d.classList.add("rb-motion-settled");},4000);}catch(e){}})();',
+          }}
+        />
       </head>
       <body>
         {children}

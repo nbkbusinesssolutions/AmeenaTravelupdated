@@ -476,7 +476,7 @@ function FleetPage() {
 
             {filtered.length > 0 ? (
               <>
-                <div className="rb-catalogue-grid">
+                <div key={`grid-${activeCategory}`} className="rb-catalogue-grid rb-grid-swap">
                   {visibleVehicles.map((vehicle) => (
                     <VehicleCard
                       key={vehicle.id}

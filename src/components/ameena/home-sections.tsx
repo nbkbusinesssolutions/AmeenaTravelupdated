@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { vehicles } from "@/data/ameena-fleet";
+import { useInView } from "@/lib/use-in-view";
 import { assetWell, BRAND_ASSETS, SERVICE_ASSETS, type AssetBodyType } from "@/lib/ameena-assets";
 import { getServicePath } from "@/lib/ameena-services";
 import { MAP_LINK } from "@/lib/ameena";
@@ -103,8 +104,20 @@ const faqs = [
 export function HomeSections() {
   const { enquiry, selectServiceContext, selectHelpContext, setStep } = useEnquiry();
   const heroActionsRef = useRef<HTMLDivElement>(null);
-  const processRef = useRef<HTMLElement>(null);
-  const [processRevealed, setProcessRevealed] = useState(false);
+  const servicesHead = useInView<HTMLDivElement>();
+  const servicesGrid = useInView<HTMLDivElement>();
+  const featuredHead = useInView<HTMLDivElement>();
+  const featuredGrid = useInView<HTMLDivElement>();
+  const localGrid = useInView<HTMLDivElement>();
+  const process = useInView<HTMLElement>();
+  const faqGrid = useInView<HTMLDivElement>();
+  const closing = useInView<HTMLDivElement>();
+
+  // Tells the head script that React is running, so its motion safety net
+  // stays off and the scroll reveals keep their animation.
+  useEffect(() => {
+    document.documentElement.setAttribute("data-rb-hydrated", "true");
+  }, []);
 
   // Hides the mobile call/quote bar while the hero's own actions are on
   // screen, so the two never compete for attention.
@@ -127,26 +140,6 @@ export function HomeSections() {
     };
   }, []);
 
-  // One-time entrance trigger for the Roadbook process route rail.
-  useEffect(() => {
-    const node = processRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      setProcessRevealed(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setProcessRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   const enquirySearch = enquiry.category ? { service: enquiry.category } : {};
 
   return (
@@ -158,7 +151,17 @@ export function HomeSections() {
               <span className="rb-eyebrow-mark" aria-hidden="true" />
               Vehicle rentals · Hyderabad
             </p>
-            <h1 id="hero-title">Find the right vehicle for your journey.</h1>
+            <h1 id="hero-title">
+              <span className="rb-line-mask">
+                <span className="rb-line">Find the right</span>
+              </span>{" "}
+              <span className="rb-line-mask">
+                <span className="rb-line">vehicle for</span>
+              </span>{" "}
+              <span className="rb-line-mask">
+                <span className="rb-line">your journey.</span>
+              </span>
+            </h1>
             <p className="rb-hero-body">
               Self-drive cars, wedding vehicles, airport transfers, corporate travel, coaches and
               motorcycles. Choose your vehicle or tell us what you need.
@@ -185,7 +188,10 @@ export function HomeSections() {
 
       <section id="collections" className="rb-services" aria-labelledby="services-title">
         <div className="rb-container">
-          <div className="rb-section-head">
+          <div
+            ref={servicesHead.ref}
+            className={`rb-section-head rb-reveal ${servicesHead.inView ? "rb-in" : ""}`}
+          >
             <div>
               <p className="rb-eyebrow">
                 <span className="rb-eyebrow-mark" aria-hidden="true" />
@@ -195,7 +201,10 @@ export function HomeSections() {
             </div>
             <p className="rb-section-sub">Explore the service that suits your requirements.</p>
           </div>
-          <div className="rb-service-mosaic">
+          <div
+            ref={servicesGrid.ref}
+            className={`rb-service-mosaic rb-stagger ${servicesGrid.inView ? "rb-in" : ""}`}
+          >
             {serviceTiles.map((tile, index) => {
               const serviceAsset = SERVICE_ASSETS[tile.id];
               const isAnchor = tile.id === "selfdrive";
@@ -247,7 +256,10 @@ export function HomeSections() {
 
       <section className="rb-featured" aria-labelledby="featured-title">
         <div className="rb-container">
-          <div className="rb-section-head">
+          <div
+            ref={featuredHead.ref}
+            className={`rb-section-head rb-reveal ${featuredHead.inView ? "rb-in" : ""}`}
+          >
             <div>
               <p className="rb-eyebrow">
                 <span className="rb-eyebrow-mark" aria-hidden="true" />
@@ -260,7 +272,10 @@ export function HomeSections() {
               catalogue.
             </p>
           </div>
-          <div className="rb-featured-grid">
+          <div
+            ref={featuredGrid.ref}
+            className={`rb-featured-grid rb-stagger ${featuredGrid.inView ? "rb-in" : ""}`}
+          >
             {curatedFeatured.map((vehicle) => (
               <VehicleCard
                 key={vehicle.id}
@@ -282,7 +297,10 @@ export function HomeSections() {
       </section>
 
       <section id="about" className="rb-local" aria-labelledby="local-title">
-        <div className="rb-container rb-local-grid">
+        <div
+          ref={localGrid.ref}
+          className={`rb-container rb-local-grid rb-reveal ${localGrid.inView ? "rb-in" : ""}`}
+        >
           <RoadbookLocalGraphic asset={BRAND_ASSETS.localProof} />
           <div className="rb-local-copy">
             <p className="rb-eyebrow">
@@ -314,8 +332,8 @@ export function HomeSections() {
 
       <section
         id="how-it-works"
-        ref={processRef}
-        className={`rb-process ${processRevealed ? "rb-process-visible" : ""}`}
+        ref={process.ref}
+        className={`rb-process ${process.inView ? "rb-process-visible" : ""}`}
         aria-labelledby="process-title"
       >
         <div className="rb-container">
@@ -346,7 +364,10 @@ export function HomeSections() {
       </section>
 
       <section className="rb-faq" aria-labelledby="faq-title">
-        <div className="rb-container rb-faq-grid">
+        <div
+          ref={faqGrid.ref}
+          className={`rb-container rb-faq-grid rb-reveal ${faqGrid.inView ? "rb-in" : ""}`}
+        >
           <div className="rb-faq-head">
             <p className="rb-eyebrow">
               <span className="rb-eyebrow-mark" aria-hidden="true" />
@@ -370,7 +391,10 @@ export function HomeSections() {
       </section>
 
       <section id="contact" className="rb-closing" aria-labelledby="closing-title">
-        <div className="rb-container rb-closing-inner">
+        <div
+          ref={closing.ref}
+          className={`rb-container rb-closing-inner rb-reveal ${closing.inView ? "rb-in" : ""}`}
+        >
           <div>
             <h2 id="closing-title">Have a journey in mind?</h2>
             <p>Share your requirements for a personalised quotation.</p>

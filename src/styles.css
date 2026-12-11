@@ -39,6 +39,13 @@
   --rb-focus: #146c9c;
   --rb-error: #a12b27;
   --rb-ease-std: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --rb-dur-instant: 140ms;
+  --rb-dur-micro: 200ms;
+  --rb-dur-component: 280ms;
+  --rb-dur-reveal: 500ms;
+  --rb-dur-hero: 760ms;
+  /* Extra offset so hero motion starts as the branded intro leaves. */
+  --rb-intro-ms: 560ms;
   --rb-font-heading: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --rb-font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --rb-heading-weight: 650;
@@ -517,17 +524,16 @@
   background: var(--rb-photo-well);
   border: 1px solid var(--rb-line);
   border-radius: 4px;
-  animation: rb-hero-enter 420ms var(--rb-ease-std) both;
 }
 
 @keyframes rb-hero-enter {
   from {
-    opacity: 0.92;
-    transform: translateY(8px);
+    opacity: 0.6;
+    clip-path: inset(0 0 9% 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -542,7 +548,16 @@
 .rb-hero-img {
   object-fit: contain;
   object-position: center;
-  transition: transform 420ms var(--rb-ease-std);
+  transition: transform var(--rb-dur-hero) var(--rb-ease-std);
+}
+
+@keyframes rb-hero-photo-drift {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .rb-hero-photo:hover .rb-hero-img {
@@ -3318,12 +3333,36 @@
     font-weight: 600;
   }
 
+  .desktop-nav a,
+  .desktop-nav button {
+    position: relative;
+  }
+
+  .desktop-nav a::after,
+  .desktop-nav button::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 8px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--rb-dur-micro) var(--rb-ease-std);
+  }
+
   .desktop-nav a:hover,
   .desktop-nav button:hover,
   .desktop-nav a.nav-active {
     color: var(--rb-brand);
-    text-decoration: underline;
-    text-underline-offset: 6px;
+  }
+
+  .desktop-nav a:hover::after,
+  .desktop-nav button:hover::after,
+  .desktop-nav a:focus-visible::after,
+  .desktop-nav a.nav-active::after {
+    transform: scaleX(1);
   }
 
   .header-actions {
@@ -3713,5 +3752,476 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   ROADBOOK MOTION SYSTEM — "The journey in motion"
+   Tokens live on :root. Hidden states only apply under .rb-motion,
+   which the head script sets for motion users, so content stays
+   visible without JavaScript.
+   ============================================================ */
+
+html.rb-intro-seen {
+  --rb-intro-ms: 0ms;
+}
+
+/* --- 1. Branded opening ------------------------------------ */
+
+.rb-intro {
+  display: none;
+}
+
+.rb-motion .rb-intro {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  place-items: center;
+  padding: 24px;
+  background: var(--rb-brand);
+  color: var(--rb-paper);
+  pointer-events: none;
+  animation: rb-intro-exit 640ms var(--rb-ease-std) forwards;
+}
+
+html.rb-intro-seen .rb-intro {
+  display: none;
+}
+
+.rb-intro-inner {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.rb-intro-word {
+  font-family: var(--rb-font-heading);
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  animation: rb-intro-rise 460ms var(--rb-ease-std) 40ms backwards;
+}
+
+.rb-intro-sub {
+  color: var(--rb-sage);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  animation: rb-intro-rise 420ms var(--rb-ease-std) 140ms backwards;
+}
+
+.rb-intro-route {
+  width: min(260px, 62vw);
+  height: auto;
+  margin-top: 10px;
+  overflow: visible;
+}
+
+.rb-intro-road {
+  animation: rb-intro-draw 520ms linear 120ms backwards;
+}
+
+@keyframes rb-intro-exit {
+  0% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rb-intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rb-intro-draw {
+  from {
+    stroke-dashoffset: 140;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- 2. Cinematic hero entrance ---------------------------- */
+
+.rb-line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.rb-line {
+  display: block;
+  animation: rb-hero-line 620ms var(--rb-ease-std) backwards;
+}
+
+.rb-line-mask:nth-of-type(1) .rb-line {
+  animation-delay: 60ms;
+}
+
+.rb-line-mask:nth-of-type(2) .rb-line {
+  animation-delay: 120ms;
+}
+
+.rb-line-mask:nth-of-type(3) .rb-line {
+  animation-delay: 180ms;
+}
+
+.rb-hero .rb-eyebrow,
+.rb-hero-body,
+.rb-hero-actions {
+  animation: rb-hero-fade 520ms var(--rb-ease-std) backwards;
+}
+
+.rb-hero-body {
+  animation-delay: 240ms;
+}
+
+.rb-hero-actions {
+  animation-delay: 300ms;
+}
+
+.rb-hero-photo {
+  animation: rb-hero-enter var(--rb-dur-hero) var(--rb-ease-std) 120ms backwards;
+}
+
+.rb-hero-img {
+  animation: rb-hero-photo-drift 900ms var(--rb-ease-std) 120ms backwards;
+}
+
+.rb-hero-photo-index,
+.rb-hero-photo-tag {
+  animation: rb-hero-fade 480ms var(--rb-ease-std) 340ms backwards;
+}
+
+@keyframes rb-hero-line {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rb-hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Intro-aware offsets: hero motion starts as the intro clears. */
+.rb-motion .rb-hero .rb-eyebrow {
+  animation-delay: var(--rb-intro-ms);
+}
+
+.rb-motion .rb-line-mask:nth-of-type(1) .rb-line {
+  animation-delay: calc(var(--rb-intro-ms) + 60ms);
+}
+
+.rb-motion .rb-line-mask:nth-of-type(2) .rb-line {
+  animation-delay: calc(var(--rb-intro-ms) + 120ms);
+}
+
+.rb-motion .rb-line-mask:nth-of-type(3) .rb-line {
+  animation-delay: calc(var(--rb-intro-ms) + 180ms);
+}
+
+.rb-motion .rb-hero-body {
+  animation-delay: calc(var(--rb-intro-ms) + 240ms);
+}
+
+.rb-motion .rb-hero-actions {
+  animation-delay: calc(var(--rb-intro-ms) + 300ms);
+}
+
+.rb-motion .rb-hero-photo {
+  animation-delay: calc(var(--rb-intro-ms) + 80ms);
+}
+
+.rb-motion .rb-hero-img {
+  animation-delay: calc(var(--rb-intro-ms) + 80ms);
+}
+
+.rb-motion .rb-hero-photo-index,
+.rb-motion .rb-hero-photo-tag {
+  animation-delay: calc(var(--rb-intro-ms) + 340ms);
+}
+
+/* --- 3. Scroll reveals ------------------------------------- */
+
+@keyframes rb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rb-motion .rb-reveal {
+  opacity: 0;
+}
+
+.rb-motion .rb-reveal.rb-in {
+  opacity: 1;
+  animation: rb-rise var(--rb-dur-reveal) var(--rb-ease-std) backwards;
+}
+
+.rb-motion .rb-stagger > * {
+  opacity: 0;
+}
+
+.rb-motion .rb-stagger.rb-in > * {
+  opacity: 1;
+  animation: rb-rise 460ms var(--rb-ease-std) backwards;
+}
+
+.rb-motion .rb-stagger.rb-in > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.rb-motion .rb-stagger.rb-in > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.rb-motion .rb-stagger.rb-in > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.rb-motion .rb-stagger.rb-in > *:nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.rb-motion .rb-stagger.rb-in > *:nth-child(6) {
+  animation-delay: 300ms;
+}
+
+/* Roadbook process rail: staggered entry plus its route line. */
+.rb-process-step {
+  transition:
+    opacity 460ms var(--rb-ease-std),
+    transform 460ms var(--rb-ease-std);
+}
+
+.rb-motion .rb-process .rb-process-step {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.rb-motion .rb-process.rb-process-visible .rb-process-step {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes rb-draw {
+  from {
+    stroke-dashoffset: 96;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.rb-motion .rb-local-grid.rb-in .rb-local-route path:nth-child(2) {
+  animation: rb-draw 900ms var(--rb-ease-std) 180ms backwards;
+}
+
+.rb-motion .rb-local-grid.rb-in .rb-local-route circle:last-child {
+  animation: rb-hero-fade 420ms var(--rb-ease-std) 720ms backwards;
+}
+
+/* --- 4. Vehicle, service and button micro-interactions ----- */
+
+.button svg,
+.rb-dock-submit svg,
+.rb-vehicle-quote svg,
+.rb-service-arrow svg {
+  transition: transform var(--rb-dur-micro) var(--rb-ease-std);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.rb-vehicle-card:active {
+  transform: translateY(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover svg,
+  .rb-dock-submit:hover svg,
+  .rb-vehicle-quote:hover svg {
+    transform: translateX(2px);
+  }
+
+  .rb-service-tile:hover .rb-service-arrow svg,
+  .rb-service-tile:focus-visible .rb-service-arrow svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* --- 5. Navigation and mobile menu ------------------------- */
+
+.mobile-menu {
+  animation: rb-menu-in 200ms var(--rb-ease-std) both;
+}
+
+.mobile-menu > * {
+  animation: rb-menu-item 260ms var(--rb-ease-std) backwards;
+}
+
+.mobile-menu > *:nth-child(2) {
+  animation-delay: 25ms;
+}
+
+.mobile-menu > *:nth-child(3) {
+  animation-delay: 50ms;
+}
+
+.mobile-menu > *:nth-child(4) {
+  animation-delay: 75ms;
+}
+
+.mobile-menu > *:nth-child(5) {
+  animation-delay: 100ms;
+}
+
+.mobile-menu > *:nth-child(6) {
+  animation-delay: 125ms;
+}
+
+@keyframes rb-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rb-menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 6. Journey dock, fleet results and enquiry stages ----- */
+
+.rb-dock-field {
+  transition: background-color var(--rb-dur-micro) var(--rb-ease-std);
+}
+
+.rb-dock-field:focus-within {
+  background: color-mix(in srgb, var(--rb-sage) 38%, var(--rb-surface));
+}
+
+.rb-dock-error {
+  animation: rb-hero-fade 240ms var(--rb-ease-std) backwards;
+}
+
+.rb-grid-swap {
+  animation: rb-grid-in var(--rb-dur-component) var(--rb-ease-std) both;
+}
+
+@keyframes rb-grid-in {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rb-enq-stage {
+  animation: rb-stage-in var(--rb-dur-component) var(--rb-ease-std) both;
+}
+
+@keyframes rb-stage-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- 7. FAQ accordion -------------------------------------- */
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+.rb-faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size var(--rb-dur-component) var(--rb-ease-std),
+    opacity var(--rb-dur-micro) var(--rb-ease-std),
+    content-visibility var(--rb-dur-component) allow-discrete;
+}
+
+.rb-faq-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.rb-faq-marker::before,
+.rb-faq-marker::after {
+  transition: transform var(--rb-dur-micro) var(--rb-ease-std);
+}
+
+/* Safety net: if the app never boots, content becomes visible. */
+.rb-motion-settled .rb-reveal,
+.rb-motion-settled .rb-stagger > *,
+.rb-motion-settled .rb-process .rb-process-step {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* --- 8. Reduced motion ------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-intro {
+    display: none !important;
+  }
+
+  .rb-motion .rb-reveal,
+  .rb-motion .rb-stagger > *,
+  .rb-motion .rb-process .rb-process-step {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }

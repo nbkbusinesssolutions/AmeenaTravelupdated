@@ -301,7 +301,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
           {/* Left column: Step 1 Form OR Step 2 Actions */}
           <div className="rb-enq-primary">
             {step === 1 ? (
-              <form className="rb-enq-card" onSubmit={handleStep1Submit} noValidate>
+              <form className="rb-enq-card rb-enq-stage" onSubmit={handleStep1Submit} noValidate>
                 <div className="rb-enq-card-head">
                   <h2 id="step-1-heading" ref={step1HeadingRef} tabIndex={-1}>
                     01 / Your requirements
@@ -1089,7 +1089,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                 </div>
               </form>
             ) : (
-              <div className="rb-enq-card rb-enq-review-actions-card">
+              <div className="rb-enq-card rb-enq-review-actions-card rb-enq-stage">
                 <div className="rb-enq-card-head">
                   <h2 id="step-2-heading" ref={step2HeadingRef} tabIndex={-1}>
                     02 / Review request
