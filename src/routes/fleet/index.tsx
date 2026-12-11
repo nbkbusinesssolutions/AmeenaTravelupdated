@@ -500,8 +500,8 @@ function FleetPage() {
                 )}
 
                 <p className="rb-catalogue-footnote">
-                  Type illustrations are temporary placeholders while owner-supplied vehicle
-                  photography is pending. Recorded specifications require confirmation by the team.
+                  Photographs are representative of the vehicle type on record. Recorded
+                  specifications require confirmation by the team.
                 </p>
               </>
             ) : (

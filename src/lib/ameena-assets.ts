@@ -68,14 +68,16 @@ export const BRAND_ASSETS = {
     fit: "contain",
   },
   hero: {
-    localPath: "/images/hero/ameena-hero.webp",
-    available: false,
-    descriptorPath: "src/assets/ameena/hero-car.asset.json",
-    originalFilename: "ameena-hero-car.jpg",
-    alt: "Rental vehicles available for journeys across Hyderabad",
-    width: 1500,
-    height: 1000,
-    fit: "cover",
+    // Owner-supplied studio photograph reused from the verified fleet catalogue.
+    // No new photography was generated for this slot.
+    localPath: "/images/fleet/range-rover-evoque-fuji-white.webp",
+    available: true,
+    descriptorPath: "src/assets/ameena/range-rover-evoque-u2014-fuji-white.asset.json",
+    originalFilename: "ameena-range-rover-evoque-u2014-fuji-white.webp",
+    alt: "White luxury SUV from the Ameena Travels Hyderabad fleet",
+    width: 1585,
+    height: 992,
+    fit: "contain",
   },
   localProof: {
     localPath: "/images/editorial/new-malakpet-proof.webp",
@@ -85,13 +87,13 @@ export const BRAND_ASSETS = {
     alt: "Ameena Travels office and fleet context in New Malakpet, Hyderabad",
     width: 1200,
     height: 800,
-    fit: "cover",
+    fit: "contain",
   },
 } satisfies Record<string, LocalAssetEntry>;
 
 export const SERVICE_ASSETS: Record<Exclude<Category, "all">, LocalAssetEntry> = {
   selfdrive: {
-    localPath: "/images/services/service-selfdrive.webp",
+    localPath: "/images/fleet/maruti-swift-fire-red.webp",
     available: true,
     descriptorPath: "src/assets/ameena/self-drive-car.asset.json",
     originalFilename: "ameena-self-drive-car.jpg",
@@ -99,21 +101,23 @@ export const SERVICE_ASSETS: Record<Exclude<Category, "all">, LocalAssetEntry> =
     width: 1920,
     height: 1200,
     bodyType: "hatchback",
-    fit: "cover",
+    fit: "contain",
   },
   wedding: {
-    localPath: "/images/services/service-wedding.webp",
+    // Repointed from a byte-identical duplicate of the airport BMW to a
+    // verified wedding-category fleet photograph (Jaguar XF).
+    localPath: "/images/fleet/jaguar-xf-santorini-black.webp",
     available: true,
-    descriptorPath: "src/assets/ameena/wedding-car.asset.json",
+    descriptorPath: "src/assets/ameena/jaguar-xf-u2014-santorini-black.asset.json",
     originalFilename: "ameena-wedding-car.jpg",
     alt: "Wedding and event vehicles with chauffeur service",
     width: 1920,
     height: 1200,
     bodyType: "sedan",
-    fit: "cover",
+    fit: "contain",
   },
   airport: {
-    localPath: "/images/services/service-airport.webp",
+    localPath: "/images/fleet/bmw-luxury-alpine-white.webp",
     available: true,
     descriptorPath: "src/assets/ameena/bmw-luxury-u2014-alpine-white.asset.json",
     originalFilename: "ameena-bmw-luxury-u2014-alpine-white.webp",
@@ -121,10 +125,10 @@ export const SERVICE_ASSETS: Record<Exclude<Category, "all">, LocalAssetEntry> =
     width: 1920,
     height: 1200,
     bodyType: "suv",
-    fit: "cover",
+    fit: "contain",
   },
   corporate: {
-    localPath: "/images/services/service-corporate.webp",
+    localPath: "/images/fleet/audi-luxury-mythos-black.webp",
     available: true,
     descriptorPath: "src/assets/ameena/audi-luxury-u2014-mythos-black.asset.json",
     originalFilename: "ameena-audi-luxury-u2014-mythos-black.webp",
@@ -132,10 +136,10 @@ export const SERVICE_ASSETS: Record<Exclude<Category, "all">, LocalAssetEntry> =
     width: 1920,
     height: 1200,
     bodyType: "sedan",
-    fit: "cover",
+    fit: "contain",
   },
   bus: {
-    localPath: "/images/services/service-bus.webp",
+    localPath: "/images/fleet/traveller.webp",
     available: true,
     descriptorPath: "src/assets/ameena/coach-bus.asset.json",
     originalFilename: "ameena-coach-bus.jpg",
@@ -143,10 +147,10 @@ export const SERVICE_ASSETS: Record<Exclude<Category, "all">, LocalAssetEntry> =
     width: 1920,
     height: 1080,
     bodyType: "minibus",
-    fit: "cover",
+    fit: "contain",
   },
   bike: {
-    localPath: "/images/services/service-bike.webp",
+    localPath: "/images/fleet/harley-davidson.webp",
     available: true,
     descriptorPath: "src/assets/ameena/harleydavidson.asset.json",
     originalFilename: "ameena-harleydavidson.webp",
@@ -154,7 +158,7 @@ export const SERVICE_ASSETS: Record<Exclude<Category, "all">, LocalAssetEntry> =
     width: 1600,
     height: 1200,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
 };
 
@@ -168,7 +172,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1080,
     bodyType: "coach",
-    fit: "cover",
+    fit: "contain",
   },
   "audi-luxury-mythos-black": {
     localPath: "/images/fleet/audi-luxury-mythos-black.webp",
@@ -179,7 +183,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "sedan",
-    fit: "cover",
+    fit: "contain",
   },
   "bmw-luxury-alpine-white": {
     localPath: "/images/fleet/bmw-luxury-alpine-white.webp",
@@ -190,10 +194,12 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "sedan",
-    fit: "cover",
+    fit: "contain",
   },
   "bmw-alpine-white": {
-    localPath: "/images/fleet/bmw-alpine-white.webp",
+    // Same owner-supplied master as the airport sedan; kept as its own listing
+    // id but pointed at one physical file instead of a byte-identical copy.
+    localPath: "/images/fleet/bmw-luxury-alpine-white.webp",
     available: true,
     descriptorPath: "src/assets/ameena/bmw-u2014-alpine-white.asset.json",
     originalFilename: "ameena-bmw-u2014-alpine-white.webp",
@@ -201,7 +207,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "sedan",
-    fit: "cover",
+    fit: "contain",
   },
   "harley-davidson": {
     localPath: "/images/fleet/harley-davidson.webp",
@@ -212,7 +218,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1600,
     height: 1200,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
   "hyundai-i20-polar-white": {
     localPath: "/images/fleet/hyundai-i20-polar-white.webp",
@@ -223,7 +229,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "hatchback",
-    fit: "cover",
+    fit: "contain",
   },
   "jaguar-xf-santorini-black": {
     localPath: "/images/fleet/jaguar-xf-santorini-black.webp",
@@ -234,7 +240,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "sedan",
-    fit: "cover",
+    fit: "contain",
   },
   "jaguar-xjl-emerald-green": {
     localPath: "/images/fleet/jaguar-xjl-emerald-green.webp",
@@ -245,7 +251,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "sedan",
-    fit: "cover",
+    fit: "contain",
   },
   "kawasaki-ninja-zx10r": {
     localPath: "/images/fleet/kawasaki-ninja-zx10r.png",
@@ -256,7 +262,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1448,
     height: 1086,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
   "kawasaki-z800": {
     localPath: "/images/fleet/kawasaki-z800.png",
@@ -267,7 +273,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1448,
     height: 1086,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
   "kawasaki-z900": {
     localPath: "/images/fleet/kawasaki-z900.png",
@@ -278,7 +284,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1448,
     height: 1086,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
   "ktm-rc390": {
     localPath: "/images/fleet/ktm-rc390.png",
@@ -289,7 +295,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1448,
     height: 1086,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
   "maruti-baleno-nexa-blue": {
     localPath: "/images/fleet/maruti-baleno-nexa-blue.webp",
@@ -300,7 +306,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "hatchback",
-    fit: "cover",
+    fit: "contain",
   },
   "maruti-ertiga-splendid-silver": {
     localPath: "/images/fleet/maruti-ertiga-splendid-silver.webp",
@@ -311,7 +317,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "mpv",
-    fit: "cover",
+    fit: "contain",
   },
   "maruti-fronx-arctic-white": {
     localPath: "/images/fleet/maruti-fronx-arctic-white.webp",
@@ -322,7 +328,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "suv",
-    fit: "cover",
+    fit: "contain",
   },
   "maruti-swift-fire-red": {
     localPath: "/images/fleet/maruti-swift-fire-red.webp",
@@ -333,7 +339,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "hatchback",
-    fit: "cover",
+    fit: "contain",
   },
   "maruti-xl6-grandeur-grey": {
     localPath: "/images/fleet/maruti-xl6-grandeur-grey.webp",
@@ -344,7 +350,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "mpv",
-    fit: "cover",
+    fit: "contain",
   },
   "range-rover-evoque-fuji-white": {
     localPath: "/images/fleet/range-rover-evoque-fuji-white.png",
@@ -355,7 +361,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1585,
     height: 992,
     bodyType: "suv",
-    fit: "cover",
+    fit: "contain",
   },
   "renault-triber-metal-mustard": {
     localPath: "/images/fleet/renault-triber-metal-mustard.webp",
@@ -366,7 +372,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "mpv",
-    fit: "cover",
+    fit: "contain",
   },
   "royal-enfield-bullet-350": {
     localPath: "/images/fleet/royal-enfield-bullet-350.webp",
@@ -377,7 +383,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1600,
     height: 1200,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
   "royal-enfield-gt-650": {
     localPath: "/images/fleet/royal-enfield-gt-650.webp",
@@ -388,7 +394,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1600,
     height: 1200,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
   "suzuki-hayabusa": {
     localPath: "/images/fleet/suzuki-hayabusa.webp",
@@ -399,7 +405,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1600,
     height: 1200,
     bodyType: "motorcycle",
-    fit: "cover",
+    fit: "contain",
   },
   "toyota-fortuner-legender-dual-tone": {
     localPath: "/images/fleet/toyota-fortuner-legender-dual-tone.png",
@@ -411,7 +417,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1586,
     height: 992,
     bodyType: "suv",
-    fit: "cover",
+    fit: "contain",
   },
   "toyota-fortuner-white": {
     localPath: "/images/fleet/toyota-fortuner-white.webp",
@@ -422,7 +428,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "suv",
-    fit: "cover",
+    fit: "contain",
   },
   "toyota-innova-crysta-white": {
     localPath: "/images/fleet/toyota-innova-crysta-white.webp",
@@ -434,7 +440,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "mpv",
-    fit: "cover",
+    fit: "contain",
   },
   "toyota-innova-white": {
     localPath: "/images/fleet/toyota-innova-white.webp",
@@ -445,7 +451,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1200,
     bodyType: "mpv",
-    fit: "cover",
+    fit: "contain",
   },
   traveller: {
     localPath: "/images/fleet/traveller.webp",
@@ -456,7 +462,7 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1080,
     bodyType: "minibus",
-    fit: "cover",
+    fit: "contain",
   },
   "traveller-12": {
     localPath: "/images/fleet/traveller-12.webp",
@@ -467,9 +473,50 @@ export const FLEET_ASSETS: Record<FleetAssetKey, LocalAssetEntry> = {
     width: 1920,
     height: 1080,
     bodyType: "minibus",
-    fit: "cover",
+    fit: "contain",
   },
 };
+
+/**
+ * Stage colour sampled from the edges of each owner-supplied studio photograph.
+ * Image stages use it so a contained vehicle never sits inside a visible
+ * letterbox frame that contradicts the photograph's own background.
+ */
+export const PHOTO_WELLS: Record<string, string> = {
+  "/images/fleet/40-seater-bus.webp": "#d7d5cf",
+  "/images/fleet/audi-luxury-mythos-black.webp": "#d0cec8",
+  "/images/fleet/bmw-alpine-white.webp": "#c7c7c0",
+  "/images/fleet/bmw-luxury-alpine-white.webp": "#c7c7c0",
+  "/images/fleet/harley-davidson.webp": "#d5cfc7",
+  "/images/fleet/hyundai-i20-polar-white.webp": "#cecfc8",
+  "/images/fleet/jaguar-xf-santorini-black.webp": "#cbcbc2",
+  "/images/fleet/jaguar-xjl-emerald-green.webp": "#cecdc7",
+  "/images/fleet/kawasaki-ninja-zx10r.webp": "#e2ded8",
+  "/images/fleet/kawasaki-z800.webp": "#cec5bd",
+  "/images/fleet/kawasaki-z900.webp": "#d5d4ce",
+  "/images/fleet/ktm-rc390.webp": "#c8c3b9",
+  "/images/fleet/maruti-baleno-nexa-blue.webp": "#d6d4ce",
+  "/images/fleet/maruti-ertiga-splendid-silver.webp": "#d6d7cf",
+  "/images/fleet/maruti-fronx-arctic-white.webp": "#c0c0bb",
+  "/images/fleet/maruti-swift-fire-red.webp": "#d6d5cf",
+  "/images/fleet/maruti-xl6-grandeur-grey.webp": "#cac9c1",
+  "/images/fleet/range-rover-evoque-fuji-white.webp": "#cacbc4",
+  "/images/fleet/renault-triber-metal-mustard.webp": "#d1d2cc",
+  "/images/fleet/royal-enfield-bullet-350.webp": "#cfcac2",
+  "/images/fleet/royal-enfield-gt-650.webp": "#d0ccc4",
+  "/images/fleet/suzuki-hayabusa.webp": "#d6cfc4",
+  "/images/fleet/toyota-fortuner-legender-dual-tone.webp": "#c7c6bf",
+  "/images/fleet/toyota-fortuner-white.webp": "#bdbcb6",
+  "/images/fleet/toyota-innova-crysta-white.webp": "#d4d3cd",
+  "/images/fleet/toyota-innova-white.webp": "#d0cfc9",
+  "/images/fleet/traveller-12.webp": "#dbd7d0",
+  "/images/fleet/traveller.webp": "#cbc7bd",
+};
+
+/** Stage background for an asset, falling back to the shared photo-well token. */
+export function assetWell(asset: LocalAssetEntry): string {
+  return PHOTO_WELLS[asset.localPath] ?? "var(--rb-photo-well)";
+}
 
 const ASSET_BY_PATH = new Map<string, LocalAssetEntry>(
   Object.values(FLEET_ASSETS).map((entry) => [entry.localPath, entry]),

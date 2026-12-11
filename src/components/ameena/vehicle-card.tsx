@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Fuel, Settings2, UsersRound } from "lucide-react";
 import { categories, type Vehicle } from "@/data/ameena-fleet";
-import { resolveFleetAsset } from "@/lib/ameena-assets";
+import { assetWell, resolveFleetAsset } from "@/lib/ameena-assets";
 import { useEnquiry } from "@/lib/enquiry-context";
 import type { FleetSearch } from "@/lib/fleet-filters";
 import { AssetMedia, RoadbookVehicleIllustration } from "@/components/ameena/roadbook-graphics";
@@ -35,13 +35,14 @@ export function VehicleCard({
         variant === "featured" ? "rb-featured-card" : ""
       } ${variant === "wide" ? "rb-vehicle-card-wide" : ""}`}
     >
-      <div className="rb-vehicle-photo">
+      <div className="rb-vehicle-photo" style={{ background: assetWell(asset) }}>
         <span className="rb-photo-caption">
           {asset.available ? vehicle.type : "Type illustration · photo pending"}
         </span>
         <AssetMedia
           asset={asset}
           className="rb-vehicle-img"
+          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw"
           fallback={<RoadbookVehicleIllustration bodyType={asset.bodyType ?? "sedan"} compact />}
         />
       </div>

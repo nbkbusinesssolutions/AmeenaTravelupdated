@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { vehicles } from "@/data/ameena-fleet";
-import { BRAND_ASSETS, SERVICE_ASSETS, type AssetBodyType } from "@/lib/ameena-assets";
+import { assetWell, BRAND_ASSETS, SERVICE_ASSETS, type AssetBodyType } from "@/lib/ameena-assets";
 import { getServicePath } from "@/lib/ameena-services";
 import { MAP_LINK } from "@/lib/ameena";
 import { useEnquiry } from "@/lib/enquiry-context";
@@ -211,10 +211,14 @@ export function HomeSections() {
                       {String(index + 1).padStart(2, "0")}
                       {isAnchor ? " / SELF-DRIVE" : ""}
                     </span>
-                    <span className="rb-service-visual">
+                    <span
+                      className="rb-service-visual"
+                      style={{ background: assetWell(serviceAsset) }}
+                    >
                       <AssetMedia
                         asset={serviceAsset}
                         className="rb-service-img"
+                        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 45vw"
                         fallback={
                           <RoadbookVehicleIllustration
                             bodyType={tile.bodyType}

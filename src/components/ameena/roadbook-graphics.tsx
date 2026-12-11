@@ -190,16 +190,35 @@ export function RoadbookVehicleIllustration({
   );
 }
 
+/** Optimised derivative widths generated from the original masters. */
+const DERIVATIVE_WIDTHS = [640, 960, 1280];
+
+/**
+ * Builds a `srcset` from the generated derivatives plus the master file, so a
+ * small card never downloads the 1920px original.
+ */
+export function buildAssetSrcSet(asset: LocalAssetEntry): string {
+  const base = asset.localPath.replace(/\.(webp|png)$/i, "");
+  const candidates = DERIVATIVE_WIDTHS.filter((width) => width < asset.width).map((width) => ({
+    url: `${base}-${width}.webp`,
+    width,
+  }));
+  candidates.push({ url: asset.localPath, width: asset.width });
+  return candidates.map(({ url, width }) => `${url} ${width}w`).join(", ");
+}
+
 export function AssetMedia({
   asset,
   fallback,
   className,
   priority = false,
+  sizes = "100vw",
 }: {
   asset: LocalAssetEntry;
   fallback: ReactNode;
   className?: string;
   priority?: boolean;
+  sizes?: string;
 }) {
   const [errored, setErrored] = useState(false);
 
@@ -210,6 +229,8 @@ export function AssetMedia({
   return (
     <img
       src={asset.localPath}
+      srcSet={buildAssetSrcSet(asset)}
+      sizes={sizes}
       alt={asset.alt}
       width={asset.width}
       height={asset.height}
@@ -230,6 +251,7 @@ export function RoadbookHeroStage({ asset }: { asset: LocalAssetEntry }) {
         asset={asset}
         priority
         className="rb-hero-img"
+        sizes="(min-width: 1024px) 58vw, (min-width: 768px) 48vw, 100vw"
         fallback={
           <div
             className="rb-hero-stage"

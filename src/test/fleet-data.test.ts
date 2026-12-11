@@ -1,6 +1,14 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { vehicles, categories, type Vehicle } from "@/data/ameena-fleet";
 import { BRAND_ASSETS, resolveFleetAsset, SERVICE_ASSETS } from "@/lib/ameena-assets";
+
+// Photography lives in one verified catalogue. Service and brand slots may
+// reference a fleet photograph instead of a duplicate file, so the checks below
+// confirm the referenced file really exists rather than a folder prefix.
+const publicFile = (localPath: string) =>
+  existsSync(join(process.cwd(), "public", localPath.replace(/^\//, "")));
 
 // Data parity test for Phase 05 Batch B1 / Stage A1: confirms the public fleet
 // catalogue keeps all 35 original vehicles and their non-sensitive fields, that
@@ -65,9 +73,11 @@ describe("Public fleet data (Phase 05 Batch B1 sanitation)", () => {
 
   it("maps every vehicle, service, and brand asset to local paths without Lovable runtime URLs", () => {
     expect(BRAND_ASSETS.logo.localPath).toMatch(/^\/images\/brand\//);
-    expect(BRAND_ASSETS.hero.localPath).toMatch(/^\/images\/hero\//);
+    expect(BRAND_ASSETS.hero.localPath).toMatch(/^\/images\/(hero|fleet)\//);
+    expect(publicFile(BRAND_ASSETS.hero.localPath)).toBe(true);
     for (const key of Object.keys(EXPECTED_COUNTS) as Array<keyof typeof EXPECTED_COUNTS>) {
-      expect(SERVICE_ASSETS[key].localPath).toMatch(/^\/images\/services\//);
+      expect(SERVICE_ASSETS[key].localPath).toMatch(/^\/images\/(services|fleet)\//);
+      expect(publicFile(SERVICE_ASSETS[key].localPath)).toBe(true);
     }
     for (const vehicle of vehicles) {
       expect(vehicle.image).toMatch(/^\/images\/fleet\//);

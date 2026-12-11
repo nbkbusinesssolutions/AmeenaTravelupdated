@@ -511,9 +511,10 @@
   min-width: 0;
   width: 100%;
   margin: 0;
-  aspect-ratio: 1.62 / 1;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--rb-brand);
+  background: var(--rb-photo-well);
+  border: 1px solid var(--rb-line);
   border-radius: 4px;
   animation: rb-hero-enter 420ms var(--rb-ease-std) both;
 }
@@ -538,13 +539,13 @@
 }
 
 .rb-hero-img {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   transition: transform 420ms var(--rb-ease-std);
 }
 
 .rb-hero-photo:hover .rb-hero-img {
-  transform: scale(1.015);
+  transform: scale(1.008);
 }
 
 .rb-hero-photo-index {
@@ -723,17 +724,16 @@
 .rb-service-mosaic {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .rb-service-tile {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   min-width: 0;
-  min-height: 146px;
-  padding: 11px;
+  min-height: 0;
+  padding: 0;
   overflow: hidden;
   background: var(--rb-surface);
   border: 1px solid var(--rb-line);
@@ -749,17 +749,23 @@
 }
 
 .rb-service-top {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  position: relative;
+  display: block;
 }
 
 .rb-service-index {
-  color: var(--rb-muted);
-  font-size: 11px;
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  padding: 3px 7px;
+  background: color-mix(in srgb, var(--rb-paper) 90%, transparent);
+  color: var(--rb-ink);
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
+  border-radius: 2px;
 }
 
 .rb-service-visual {
@@ -767,20 +773,26 @@
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 62px;
+  height: auto;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 3px;
+  background: var(--rb-photo-well);
+}
+
+.rb-service-img {
+  object-position: center;
 }
 
 .rb-service-img {
   width: 100%;
   height: 100%;
+  object-position: center;
   transition: transform 220ms var(--rb-ease-std);
 }
 
 .rb-service-tile:hover .rb-service-img,
 .rb-service-tile:hover .rb-svg-vehicle {
-  transform: scale(1.025);
+  transform: scale(1.01);
 }
 
 .rb-svg-vehicle {
@@ -792,7 +804,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 8px;
+  padding: 11px 12px 12px;
+  margin-top: 0;
 }
 
 .rb-service-text {
@@ -859,7 +872,7 @@
 
 .rb-vehicle-card {
   display: grid;
-  grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   min-width: 0;
   background: var(--rb-surface);
@@ -885,8 +898,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 152px;
-  padding: 26px 8px 10px;
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  padding: 0;
   background: var(--rb-photo-well);
   overflow: hidden;
 }
@@ -894,8 +908,8 @@
 .rb-vehicle-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 62%;
+  object-fit: contain;
+  object-position: center;
   transition: transform 220ms var(--rb-ease-std);
 }
 
@@ -914,7 +928,7 @@
 
 .rb-vehicle-card:hover .rb-vehicle-img,
 .rb-vehicle-card:hover .rb-svg-vehicle {
-  transform: scale(1.025);
+  transform: scale(1.01);
 }
 
 .rb-vehicle-body {
@@ -1787,7 +1801,7 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 16 / 10;
-  padding: 36px 20px 18px;
+  padding: 0;
   background: var(--rb-photo-well);
   border: 1px solid var(--rb-line);
   border-radius: 4px;
@@ -1805,7 +1819,8 @@
 .rb-detail-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .rb-detail-thumbs {
@@ -2061,7 +2076,7 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 16 / 10;
-  padding: 34px 20px 18px;
+  padding: 0;
   background: var(--rb-photo-well);
   border: 1px solid var(--rb-line);
   border-radius: 4px;
@@ -2113,8 +2128,8 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 16 / 10;
-  padding: 36px 20px 18px;
-  background: #222822;
+  padding: 0;
+  background: var(--rb-photo-well);
   border: 1px solid color-mix(in srgb, var(--rb-sage) 25%, transparent);
   border-radius: 4px;
   overflow: hidden;
@@ -3068,17 +3083,23 @@
   }
 
   .rb-service-mosaic {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .rb-service-tile {
-    min-height: 168px;
-    padding: 14px;
+    min-height: 0;
+    padding: 0;
   }
 
   .rb-service-visual {
-    height: 70px;
+    height: auto;
+  }
+
+  .rb-service-index {
+    top: 10px;
+    left: 10px;
+    font-size: 11px;
   }
 
   .rb-service-title {
@@ -3272,6 +3293,10 @@
     width: min(100% - 64px, 960px);
   }
 
+  .rb-hero-photo {
+    aspect-ratio: 16 / 10;
+  }
+
   .site-header {
     height: var(--rb-header-h-desktop);
   }
@@ -3387,61 +3412,61 @@
   }
 
   .rb-service-mosaic {
-    grid-template-columns: 1.15fr minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: repeat(3, minmax(122px, auto));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 18px;
   }
 
   .rb-service-tile {
-    min-height: 122px;
-    padding: 15px;
+    min-height: 0;
+    padding: 0;
   }
 
   .rb-service-tile:not(.rb-service-tile-selfdrive) .rb-service-top {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 8px;
+    display: block;
   }
 
   .rb-service-tile:not(.rb-service-tile-selfdrive) .rb-service-visual {
-    justify-content: flex-end;
+    justify-content: center;
   }
 
   .rb-service-tile-selfdrive {
-    grid-row: span 3;
-    min-height: 356px;
-    padding: 16px;
+    grid-row: auto;
+    min-height: 0;
+    padding: 0;
   }
 
   .rb-service-tile-selfdrive .rb-service-top {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 10px;
+    display: block;
+    flex: 0 0 auto;
   }
 
   .rb-service-tile-selfdrive .rb-service-visual {
-    flex: 1;
+    flex: 0 0 auto;
     width: 100%;
     height: auto;
     justify-content: center;
-    padding-block: 6px;
+    padding-block: 0;
   }
 
   .rb-service-tile-selfdrive .rb-svg-vehicle {
-    width: 96%;
+    width: 92%;
   }
 
   .rb-service-tile-selfdrive .rb-service-title {
-    font-size: 23px;
+    font-size: 20px;
   }
 
   .rb-service-tile-bike {
-    grid-column: span 2;
+    grid-column: auto;
   }
 
   .rb-service-tile-bike .rb-service-visual {
-    height: 76px;
+    height: auto;
+  }
+
+  .rb-service-title {
+    font-size: 19px;
   }
 
   .rb-featured-grid,
