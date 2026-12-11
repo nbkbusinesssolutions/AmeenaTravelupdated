@@ -160,4 +160,29 @@
   - Owner photography remains pending (`project-brief/IMAGE_REQUIREMENTS.md`).
   - **Next action**: Review Stage A3 report & visuals (`project-brief/A3_IMPLEMENTATION_REPORT.md`), optionally re-run Chromium post-fix screenshot check once quota resets, then proceed to **Stage A4**.
 
+## Stage A4 — Elite Creative Refinement, Technical SEO, Node SSR Portability & Independent QA (2026-12-11)
+- **Baseline commit**: `37d0735` (`feat(a3): implement /enquiry quotation engine, service validation, and unified CTAs`). No remote pushes or deployments performed.
+- **Pass #1 & Pass #2 code changes**:
+  - `src/lib/seo.ts` + `src/routes/{index,enquiry,fleet/index,fleet/$vehicleId,services/index,services/self-drive,services/wedding,services/airport-transfers,services/corporate,services/group-travel,services/motorcycles}.tsx`: centralized Open Graph / Twitter Card metadata, optional `VITE_SITE_URL` canonical/`og:url`, `AutoRental` Schema.org JSON-LD on `/`, and `noindex, nofollow` on `/enquiry` and invalid vehicle pages.
+  - `public/robots.txt`: added Stage A5 `Sitemap:` and `noindex` coordination notes while preserving `Allow: /`.
+  - `scripts/preview-node.mjs` + `package.json` (`preview:node`): portable local Node SSR verification script using `NITRO_PRESET=node-server` without modifying `vite.config.ts`'s default `cloudflare-module` adapter.
+  - `src/components/ameena/roadbook-graphics.tsx`: adjusted hero dashed road and vehicle vertical offsets for cleaner `320px` caption separation.
+  - `src/styles.css`: added `--rb-signal` dark-surface `:focus-visible` outlines, aligned `.rb-dock-label` baseline wraps, scaled `.rb-vehicle-card h2/h3` to `24px` at `>=1280px`, compacted `/fleet` above-the-fold pagehead/controls + `16:9` catalogue wells, and centered `.rb-process-step` directional chevron.
+  - `src/routes/fleet/index.tsx` & `src/components/ameena/enquiry-experience.tsx` (Pass #2): shortened verbose placeholders so `320px`/`390px` inputs do not clip, hid redundant toolbar `"Clear filters"` during `0`-result empty state, and set `<Check strokeWidth={2.5} />` on Step 2 done badge.
+  - `src/test/seo.test.ts`: added 4 unit tests covering SEO meta, `noindex`, rate-free `AutoRental` JSON-LD, and unique service meta tags.
+- **Commands & real verification results (after final edits)**:
+  - `bunx prettier --write` across all touched/new files: **exit 0**.
+  - `bunx tsc --noEmit`: **exit 0**.
+  - `bun run test` (`vitest run`): **exit 0** (**7 files / 38 tests passed**).
+  - `bunx eslint` across all 14 touched/new script/TS/TSX files: **exit 0** (`0` errors).
+  - `bun run build` (`vite build`): **exit 0** (`cloudflare-module` `.output/`; `index-*.js` `265.92 kB` / `83.28 kB` gzip; `0` source maps).
+  - `NITRO_PRESET=node-server bun run build` + HTTP SSR check on `127.0.0.1:4174`: verified HTTP `200` SSR responses on `/`, `/fleet`, `/fleet/sd-swift`, `/fleet/does-not-exist` (`noindex`), `/services/wedding`, `/enquiry` (`noindex`), `/robots.txt` (before restoring default `bun run build`).
+  - Strict source & `.output/` pricing/secret scan: **0 leaks** (only test regex assertions match filter terms).
+  - Live Chromium QA (`http://127.0.0.1:8080/`, `project-brief/visuals/a4/` — 22 PNGs): verified `0` console errors and `0` horizontal overflow across `1920×1080`, `1440×900`, `1280×800`, `1024×768`, `768×1024`, `430×932`, `390×844`, `360×800`, and `320×800`, plus Pass #2 visual verification.
+- **Deliverables created/updated**: `project-brief/{A4_CREATIVE_AUDIT.md,A4_QA_REPORT.md,RELEASE_READINESS.md,IMAGE_REQUIREMENTS.md,ENQUIRY_TEST_MATRIX.md,DEVELOPMENT_LOG.md}`, `project-brief/visuals/a4/`.
+- **Open blockers & next action**:
+  - Owner-supplied automotive & brand photography (`public/images/*`) remains pending (`0` real photos supplied); site is held at the pre-release gate.
+  - Verified production domain (`VITE_SITE_URL`), final hosting preset, `sitemap.xml`, and real-photo Lighthouse telemetry await Stage A5.
+  - **Next action**: Supply approved brand/fleet photography (`project-brief/IMAGE_REQUIREMENTS.md`), confirm Stage A5 deployment host & domain, and proceed to **Stage A5** integration & final launch verification.
+
 Append each milestone: date, scope, baseline/commit, changed files, commands and real results, screenshot paths, significant defects, decisions/assumptions, open blockers, next action. Never log commercial rates or private customer data.

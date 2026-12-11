@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/ameena/site-chrome";
 import { categories, type Category } from "@/data/ameena-fleet";
 import { useEnquiry } from "@/lib/enquiry-context";
 import { getVehicleById } from "@/lib/enquiry-schema";
+import { buildSeoHead } from "@/lib/seo";
 
 type ServiceParam = Exclude<Category, "all">;
 
@@ -37,17 +38,14 @@ function sanitizeEnquirySearch(search: Record<string, unknown>): EnquiryRouteSea
 
 export const Route = createFileRoute("/enquiry")({
   validateSearch: sanitizeEnquirySearch,
-  head: () => ({
-    meta: [
-      { title: "Request a Rental Quotation | Ameena Travels" },
-      {
-        name: "description",
-        content:
-          "Share your vehicle rental requirements in Hyderabad, review your prepared enquiry, and contact the Ameena Travels team for a quotation.",
-      },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Request a Rental Quotation | Ameena Travels",
+      description:
+        "Share your vehicle rental requirements in Hyderabad, review your prepared enquiry, and contact the Ameena Travels team for a quotation.",
+      path: "/enquiry",
+      noindex: true,
+    }),
   component: EnquiryRoutePage,
 });
 

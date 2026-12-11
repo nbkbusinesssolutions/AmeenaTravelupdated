@@ -67,3 +67,14 @@
 | Console hygiene (React 19 `setState-in-render` fix) | Fixed & StrictMode-verified | Initial Chromium pass caught `setState-in-render` during URL hydration; refactored `EnquiryProvider` to `useReducer` + `useEffect` validation; verified 0 `console.error` calls in StrictMode suite (`34/34` tests pass). Live Chromium re-capture after this polish hit `RESOURCE_EXHAUSTED (429)` on `browser` (`flash`) |
 | Reduced-motion runtime check | Code-verified / Emulation unavailable | `@media (prefers-reduced-motion: reduce)` declared in `src/styles.css`; built-in webview lacks `page.emulateMedia()` |
 | Missing images & zero pricing confidentiality | Passed (`ZERO_LEAKS_FOUND`) | `0` broken `<img>` tags; `.output/` bundle scan & DOM audit confirmed 0 prices/rates |
+
+---
+
+## 5. Stage A4 Regression & Post-Pass-2 Re-Verification (2026-12-11)
+
+| Check | Result | Notes |
+|---|---|---|
+| Live Chromium walkthrough (`0` console errors) | Passed | Re-verified Step 1 validation, `Self-Drive` conditional fields, `Copy enquiry`, `Edit requirements`, and `MobileContactBar` suppression at `390×844` |
+| Pass #2 placeholder & Step 2 contrast polish | Passed | Verified shortened mobile placeholders (`"Search Swift, Innova, coach"`, `"e.g. Hyderabad or outstation"`) fit without clipping at `320px`/`390px`; strengthened `<Check strokeWidth={2.5} />` on Step 2 done badge |
+| Node SSR `/enquiry` & `robots` check (`NITRO_PRESET=node-server`) | Passed | Verified HTTP `200` SSR response (`15,231` bytes) with `<meta name="robots" content="noindex, nofollow">` |
+| Full automated test suite (`vitest run`) | Passed (`38/38`) | Expanded to 7 test files including `src/test/seo.test.ts`; StrictMode tests confirmed 0 console/hydration errors |

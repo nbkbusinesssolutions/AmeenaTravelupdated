@@ -7,6 +7,7 @@ import { categories, type Category, vehicles } from "@/data/ameena-fleet";
 import { PHONE_TEL } from "@/lib/ameena";
 import { getServiceByCategory } from "@/lib/ameena-services";
 import { useEnquiry } from "@/lib/enquiry-context";
+import { buildSeoHead } from "@/lib/seo";
 import {
   buildCompactFleetSearch,
   filterAndSortVehicles,
@@ -23,24 +24,13 @@ import {
 
 export const Route = createFileRoute("/fleet/")({
   validateSearch: (search: Record<string, unknown>) => sanitizeFleetSearch(search),
-  head: () => ({
-    meta: [
-      { title: "Explore Vehicle Rentals | Ameena Travels Hyderabad" },
-      {
-        name: "description",
-        content:
-          "Browse Ameena Travels vehicle listings by service, model, fuel, seats, and transmission. Request a personalised rental quotation in Hyderabad.",
-      },
-      { property: "og:title", content: "Explore Vehicle Rentals | Ameena Travels Hyderabad" },
-      {
-        property: "og:description",
-        content:
-          "Browse self-drive cars, wedding vehicles, airport transfers, corporate travel, buses, and motorcycles from Ameena Travels.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Explore Vehicle Rentals | Ameena Travels Hyderabad",
+      description:
+        "Browse Ameena Travels vehicle listings by service, model, fuel, seats, and transmission. Request a personalised rental quotation in Hyderabad.",
+      path: "/fleet",
+    }),
   component: FleetPage,
 });
 
@@ -333,7 +323,7 @@ function FleetPage() {
                       type="search"
                       value={activeQuery}
                       onChange={(event) => updateSearch({ q: event.target.value })}
-                      placeholder="e.g. Swift, Innova, Jaguar, coach"
+                      placeholder="Search Swift, Innova, coach"
                     />
                   </span>
                 </label>
@@ -440,16 +430,18 @@ function FleetPage() {
                   </select>
                 </label>
 
-                <div className="rb-filter-reset-wrap">
-                  <button
-                    type="button"
-                    className="button button-outline rb-filter-clear"
-                    onClick={resetAllFilters}
-                    disabled={activeFilterChips.length === 0 && activeSort === "curated"}
-                  >
-                    Clear filters
-                  </button>
-                </div>
+                {filtered.length > 0 && (
+                  <div className="rb-filter-reset-wrap">
+                    <button
+                      type="button"
+                      className="button button-outline rb-filter-clear"
+                      onClick={resetAllFilters}
+                      disabled={activeFilterChips.length === 0 && activeSort === "curated"}
+                    >
+                      Clear filters
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 

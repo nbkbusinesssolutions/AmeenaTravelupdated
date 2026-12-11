@@ -155,7 +155,10 @@
 }
 
 .rb-process :focus-visible,
-.site-footer :focus-visible {
+.site-footer :focus-visible,
+.rb-svc-editorial-hero :focus-visible,
+.rb-hero-stage :focus-visible,
+.rb-service-tile-selfdrive :focus-visible {
   outline-color: var(--rb-signal);
 }
 
@@ -610,10 +613,13 @@
 .rb-dock-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  min-height: 28px;
   color: var(--rb-muted);
   font-size: 12px;
   font-weight: 650;
+  line-height: 1.2;
 }
 
 .rb-dock-label em {
@@ -916,7 +922,8 @@
   margin: 4px 0 8px;
   font-size: 19px;
   font-weight: 650;
-  line-height: 1.15;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
   overflow-wrap: break-word;
 }
 
@@ -1437,8 +1444,12 @@
   cursor: pointer;
 }
 
+.rb-catalogue-page .rb-pagehead {
+  padding: 26px 0 20px;
+}
+
 .rb-catalogue-controls {
-  padding: 20px 0 18px;
+  padding: 16px 0 14px;
   background: var(--rb-surface);
   border-bottom: 1px solid var(--rb-line);
 }
@@ -1496,8 +1507,8 @@
 }
 
 .rb-filter-shell {
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--rb-line);
 }
 
@@ -1617,7 +1628,7 @@
 }
 
 .rb-catalogue-results {
-  padding: 28px 0 56px;
+  padding: 22px 0 56px;
 }
 
 .rb-results-bar {
@@ -1648,9 +1659,9 @@
 }
 
 .rb-catalogue-grid .rb-vehicle-photo {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   min-height: 0;
-  padding: 28px 14px 12px;
+  padding: 24px 12px 10px;
 }
 
 .rb-show-more-wrap {
@@ -3447,13 +3458,16 @@
   .rb-process-step:not(:last-child)::after {
     content: "→";
     position: absolute;
-    top: -15px;
+    top: -11px;
     right: 0;
-    padding: 0 6px;
+    padding: 2px 7px;
     background: var(--rb-brand);
+    border: 1px solid color-mix(in srgb, var(--rb-sage) 42%, transparent);
+    border-radius: 2px;
     color: var(--rb-signal);
-    font-size: 20px;
-    line-height: 1.2;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
   }
 
   .rb-process-num {
@@ -3513,6 +3527,11 @@
 
   h2 {
     font-size: 44px;
+  }
+
+  .rb-vehicle-card h2,
+  .rb-vehicle-card h3 {
+    font-size: 24px;
   }
 
   .rb-services {

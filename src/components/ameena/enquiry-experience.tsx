@@ -75,7 +75,7 @@ function RoadbookEnquiryProgress({ step }: { step: 1 | 2 }) {
         aria-current={step === 1 ? "step" : undefined}
       >
         <span className="rb-enq-step-num" aria-hidden="true">
-          {step === 2 ? <Check size={14} /> : "01"}
+          {step === 2 ? <Check size={14} strokeWidth={2.5} /> : "01"}
         </span>
         <div>
           <strong>Your requirements</strong>
@@ -597,7 +597,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-sd-pickup"
                           type="text"
                           value={draft.selfdrive.pickupArea}
-                          placeholder="e.g. New Malakpet, Banjara Hills"
+                          placeholder="e.g. Malakpet, Banjara Hills"
                           onChange={(e) =>
                             patchDraft((prev) => ({
                               ...prev,
@@ -612,7 +612,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-sd-dest"
                           type="text"
                           value={draft.selfdrive.destination}
-                          placeholder="e.g. Within Hyderabad / outstation trip"
+                          placeholder="e.g. Hyderabad or outstation"
                           onChange={(e) =>
                             patchDraft((prev) => ({
                               ...prev,
@@ -657,7 +657,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-wed-venue"
                           type="text"
                           value={draft.wedding.eventVenue}
-                          placeholder="e.g. Function hall, Jubilee Hills"
+                          placeholder="e.g. Venue or Jubilee Hills"
                           aria-invalid={errors["wedding.eventVenue"] ? true : undefined}
                           aria-describedby={
                             errors["wedding.eventVenue"] ? "err-wed-venue" : undefined
@@ -677,7 +677,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-wed-pickup"
                           type="text"
                           value={draft.wedding.pickupArea}
-                          placeholder="e.g. Residence or hotel area"
+                          placeholder="e.g. Residence or hotel"
                           onChange={(e) =>
                             patchDraft((prev) => ({
                               ...prev,
@@ -692,7 +692,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-wed-duration"
                           type="text"
                           value={draft.wedding.duration}
-                          placeholder="e.g. Evening reception arrival (3–4 hours)"
+                          placeholder="e.g. Evening reception (4 hrs)"
                           onChange={(e) =>
                             patchDraft((prev) => ({
                               ...prev,
@@ -766,7 +766,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-air-flight"
                           type="text"
                           value={draft.airport.flightInfo}
-                          placeholder="e.g. 6E 204 (shared for timing coordination)"
+                          placeholder="e.g. Flight 6E 204"
                           onChange={(e) =>
                             patchDraft((prev) => ({
                               ...prev,
@@ -807,7 +807,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-air-luggage"
                           type="text"
                           value={draft.airport.luggage}
-                          placeholder="e.g. 3 large suitcases + 2 cabin bags"
+                          placeholder="e.g. 3 suitcases, 2 cabin bags"
                           onChange={(e) =>
                             patchDraft((prev) => ({
                               ...prev,
@@ -831,7 +831,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                             id="enq-corp-recurring"
                             type="text"
                             value={draft.corporate.recurringDetails}
-                            placeholder="e.g. Monday–Friday morning and evening office transfers"
+                            placeholder="e.g. Mon–Fri office transfers"
                             onChange={(e) =>
                               patchDraft((prev) => ({
                                 ...prev,
@@ -848,7 +848,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-corp-purpose"
                           type="text"
                           value={draft.corporate.journeyPurpose}
-                          placeholder="e.g. Financial District client visit / full-day meetings"
+                          placeholder="e.g. Client visit / meetings"
                           aria-invalid={errors["corporate.journeyPurpose"] ? true : undefined}
                           aria-describedby={
                             errors["corporate.journeyPurpose"] ? "err-corp-purpose" : undefined
@@ -982,7 +982,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-bus-destination"
                           type="text"
                           value={draft.bus.destination}
-                          placeholder="e.g. Local function hall or Srisailam tour"
+                          placeholder="e.g. Local venue or Srisailam"
                           aria-invalid={errors["bus.destination"] ? true : undefined}
                           aria-describedby={errors["bus.destination"] ? "err-bus-dest" : undefined}
                           onChange={(e) =>
@@ -1001,7 +1001,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-bus-luggage"
                           type="text"
                           value={draft.bus.luggage}
-                          placeholder="e.g. Outstation bags or event equipment"
+                          placeholder="e.g. Outstation luggage"
                           onChange={(e) =>
                             patchDraft((prev) => ({
                               ...prev,
@@ -1017,7 +1017,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                           id="enq-bus-itinerary"
                           type="text"
                           value={draft.bus.itinerary}
-                          placeholder="e.g. Multi-stop pickup or multi-day tour stops"
+                          placeholder="e.g. Multi-stop route details"
                           onChange={(e) =>
                             patchDraft((prev) => ({
                               ...prev,
@@ -1039,7 +1039,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                         id="enq-bike-pickup"
                         type="text"
                         value={draft.bike.pickupArea}
-                        placeholder="e.g. New Malakpet or nearby pickup arrangement"
+                        placeholder="e.g. New Malakpet pickup"
                         onChange={(e) =>
                           patchDraft((prev) => ({
                             ...prev,
@@ -1063,7 +1063,7 @@ export function EnquiryExperience({ invalidVehicleId }: { invalidVehicleId?: str
                       rows={3}
                       maxLength={MAX_NOTES_LENGTH}
                       value={draft.notes}
-                      placeholder="Any questions, preferred timings, or special requirements for our team."
+                      placeholder="Questions, timings, or special notes."
                       aria-invalid={errors.notes ? true : undefined}
                       aria-describedby={errors.notes ? "err-notes" : undefined}
                       onChange={(e) => patchDraft((prev) => ({ ...prev, notes: e.target.value }))}

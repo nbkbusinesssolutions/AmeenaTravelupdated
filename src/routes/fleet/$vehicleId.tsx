@@ -3,31 +3,26 @@ import { MobileContactBar, SiteFooter, SiteHeader } from "@/components/ameena/si
 import { InvalidVehicleState, VehicleDetailView } from "@/components/ameena/vehicle-detail";
 import { vehicles } from "@/data/ameena-fleet";
 import { getServiceByCategory } from "@/lib/ameena-services";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/fleet/$vehicleId")({
   head: ({ params }) => {
     const vehicle = vehicles.find((v) => v.id === params.vehicleId);
     if (!vehicle) {
-      return {
-        meta: [
-          { title: "Vehicle Not Found | Ameena Travels Hyderabad" },
-          { name: "robots", content: "noindex" },
-        ],
-      };
+      return buildSeoHead({
+        title: "Vehicle Not Found | Ameena Travels Hyderabad",
+        description:
+          "This vehicle listing does not match our current 35-vehicle catalogue in Hyderabad.",
+        path: `/fleet/${params.vehicleId}`,
+        noindex: true,
+      });
     }
     const service = getServiceByCategory(vehicle.category);
-    const title = `${vehicle.name} – ${service.name} | Ameena Travels Hyderabad`;
-    const description = `Explore the ${vehicle.name} (${vehicle.type}, ${vehicle.seats} seats, ${vehicle.fuel}) listing for ${service.name} in Hyderabad and share your rental requirements for a quotation.`;
-
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-      ],
-    };
+    return buildSeoHead({
+      title: `${vehicle.name} – ${service.name} | Ameena Travels Hyderabad`,
+      description: `Explore the ${vehicle.name} (${vehicle.type}, ${vehicle.seats} seats, ${vehicle.fuel}) listing for ${service.name} in Hyderabad and share your rental requirements for a quotation.`,
+      path: `/fleet/${vehicle.id}`,
+    });
   },
   component: VehicleDetailRoute,
 });

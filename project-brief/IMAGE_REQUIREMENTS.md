@@ -79,3 +79,14 @@ Stage A2 introduces dedicated vehicle detail pages (`/fleet/$vehicleId`), a `/se
 ## 4. Stage A3 Additions — Unified `/enquiry` Summary Thumbnails
 
 Stage A3 introduces `/enquiry` (`src/components/ameena/enquiry-experience.tsx`), whose live summary panel (`.rb-enq-summary-card`) reuses `resolveFleetAsset(...)` inside `.rb-enq-vehicle-thumb` (`96 × 60 px` `16:10` thumbnail well). No separate enquiry-only photographs are required: when verified vehicle assets arrive in `FLEET_ASSETS`, the quotation summary automatically upgrades from compact type illustrations to authentic photos with zero layout changes.
+
+---
+
+## 5. Stage A4 Image Integration Audit (2026-12-11)
+
+- **Owner Asset Scan (`public/images/{brand,hero,fleet,services,editorial}/`)**: Confirmed `0` photographic files present (only `.gitkeep` placeholders). Only `public/favicon.png` (`5,606` bytes) exists outside `.gitkeep`.
+- **Stage A4 Visual Integrity Verification**:
+  - Verified `0` broken `<img>` tags or missing asset HTTP errors across all 15 routes and 9 tested viewports (`320px–1920px`).
+  - `/fleet` grid image wells were tuned to `16:9` aspect ratio (`aspect-ratio: 16 / 9`) so the initial vehicle row fits comfortably above the fold on `1280×800`, `1440×900`, and `1920×1080`. Master vehicle photographs delivered for Stage A5 should target clean landscape horizontal framing compatible with both `16:9` catalogue crops and `16:10` detail views (`4:3` for motorcycles) without side-edge bumper clipping.
+  - Hero SVG stage (`roadbook-graphics.tsx`) dashed road path and vehicle offsets were lifted slightly so the pending stage caption never crowds small `320px` viewports.
+  - Release readiness remains held pending verified owner imagery in Stage A5 (`project-brief/RELEASE_READINESS.md`).

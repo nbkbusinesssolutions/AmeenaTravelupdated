@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Stage A5 note: add canonical Sitemap: <https://verified-production-domain>/sitemap.xml once hosting domain is confirmed.
+# Interactive /enquiry route is marked noindex, nofollow via route head metadata rather than robots Disallow so crawlers observe noindex.

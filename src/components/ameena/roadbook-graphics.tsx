@@ -256,16 +256,16 @@ export function RoadbookHeroStage({ asset }: { asset: LocalAssetEntry }) {
               <rect width="720" height="480" fill="#103C32" />
               <rect width="720" height="480" fill="url(#rb-hero-grid)" />
               <path
-                d="M-20 392 C 175 392, 290 318, 495 318 C 588 318, 665 292, 742 262"
+                d="M-20 364 C 175 364, 290 292, 495 292 C 588 292, 665 268, 742 238"
                 fill="none"
                 stroke="#E8B75B"
                 strokeWidth="2.5"
                 strokeDasharray="8 8"
                 opacity="0.85"
               />
-              <path d="M36 392 H684" stroke="#DCE5DB" strokeWidth="1" opacity="0.28" />
+              <path d="M36 364 H684" stroke="#DCE5DB" strokeWidth="1" opacity="0.28" />
               {/* Background compact city car (self-drive) */}
-              <g transform="translate(48 118) scale(0.56)" opacity="0.9">
+              <g transform="translate(48 96) scale(0.56)" opacity="0.9">
                 <ellipse cx="320" cy="256" rx="236" ry="11" fill="#092A22" opacity="0.45" />
                 <path
                   d="M96 218 L112 162 L182 112 L348 110 L432 154 L532 164 L544 218 Z"
@@ -287,7 +287,7 @@ export function RoadbookHeroStage({ asset }: { asset: LocalAssetEntry }) {
                 <circle cx="458" cy="222" r="20" fill="#DCE5DB" />
               </g>
               {/* Foreground versatile MPV / SUV (family, airport & executive travel) */}
-              <g transform="translate(154 148) scale(0.86)">
+              <g transform="translate(154 122) scale(0.86)">
                 <ellipse cx="320" cy="256" rx="244" ry="13" fill="#092A22" opacity="0.55" />
                 <path
                   d="M72 218 L88 152 L176 98 L468 98 L536 148 L564 166 L566 218 Z"
