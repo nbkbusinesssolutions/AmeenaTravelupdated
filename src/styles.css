@@ -898,6 +898,19 @@
   transition: transform 220ms var(--rb-ease-std);
 }
 
+.rb-vehicle-photo:has(> .rb-vehicle-img),
+.rb-detail-photo:has(> .rb-detail-img) {
+  padding: 0;
+}
+
+.rb-vehicle-photo:has(> .rb-vehicle-img) .rb-photo-caption,
+.rb-detail-photo:has(> .rb-detail-img) .rb-photo-caption {
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--rb-paper) 84%, transparent);
+  color: var(--rb-ink);
+}
+
 .rb-vehicle-card:hover .rb-vehicle-img,
 .rb-vehicle-card:hover .rb-svg-vehicle {
   transform: scale(1.025);

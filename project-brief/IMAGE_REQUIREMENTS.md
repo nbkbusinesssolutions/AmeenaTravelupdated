@@ -90,3 +90,12 @@ Stage A3 introduces `/enquiry` (`src/components/ameena/enquiry-experience.tsx`),
   - `/fleet` grid image wells were tuned to `16:9` aspect ratio (`aspect-ratio: 16 / 9`) so the initial vehicle row fits comfortably above the fold on `1280×800`, `1440×900`, and `1920×1080`. Master vehicle photographs delivered for Stage A5 should target clean landscape horizontal framing compatible with both `16:9` catalogue crops and `16:10` detail views (`4:3` for motorcycles) without side-edge bumper clipping.
   - Hero SVG stage (`roadbook-graphics.tsx`) dashed road path and vehicle offsets were lifted slightly so the pending stage caption never crowds small `320px` viewports.
   - Release readiness remains held pending verified owner imagery in Stage A5 (`project-brief/RELEASE_READINESS.md`).
+
+---
+
+## 6. Post-A5 Owner Car Image Integration (2026-12-11)
+
+- **Moved & Integrated (`public/images/fleet/` + `public/images/services/`)**: Shifted the 10 unique `1920 × 1200` WebP vehicle studio photographs from `incoming images/cars/` into `public/images/fleet/` (`hyundai-i20-polar-white.webp`, `maruti-baleno-nexa-blue.webp`, `maruti-ertiga-splendid-silver.webp`, `maruti-fronx-arctic-white.webp`, `maruti-swift-fire-red.webp`, `maruti-xl6-grandeur-grey.webp`, `renault-triber-metal-mustard.webp`, `toyota-fortuner-white.webp`, `toyota-innova-crysta-white.webp`, `toyota-innova-white.webp`) and copied `maruti-swift-fire-red.webp` to `public/images/services/service-selfdrive.webp`.
+- **Coverage**: Enables real photography across **13 of 35 fleet listings** (all 10 Self-Drive cars, `wedding-fortuner`, `wedding-fortuner-type-3`, `airport-innova`), the Homepage `01 / SELF-DRIVE` tile, Homepage Featured Fleet (`sd-swift`, `sd-ertiga`, `airport-innova`), `/services/self-drive`, and `/enquiry` summary thumbnails.
+- **Duplicates retained untouched**: The 5 byte-identical `(1).webp` copies (`sd-ertiga (1).webp`, `sd-fortuner (1).webp`, `sd-innova (1).webp`, `sd-innova-crysta (1).webp`, `sd-xl6 (1).webp`) remain in `incoming images/cars/` for owner disposal.
+- **Still pending (`22` asset entries)**: Remaining Wedding luxury sedans/SUVs (`BMW`, `Audi`, `Jaguar XF/XJL`, `Range Rover Evoque`, `Toyota Fortuner Legender`), Buses/Coaches (`Traveller`, `40 Seater Coach`), all 8 Motorcycles, plus Brand logo, Homepage Hero, Local Malakpet photo, and remaining 5 Service tiles.

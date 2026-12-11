@@ -207,4 +207,14 @@
   - **P0**: Production domain (`VITE_SITE_URL`) and target hosting platform (`Cloudflare Workers` recommended) await owner approval.
   - **Next action**: Supply photography per `project-brief/IMAGE_REQUIREMENTS.md`, set `VITE_SITE_URL`, and execute `project-brief/DEPLOYMENT_CHECKLIST.md` on the approved host.
 
+## Post-A5 — Self-Drive & Shared Fleet WebP Image Integration (2026-12-11)
+- **Baseline commit**: `3310502`.
+- **Assets integrated (`10` unique `1920 × 1200` WebP photos)**:
+  - Shifted from `incoming images/cars/` -> `public/images/fleet/` (`hyundai-i20-polar-white.webp`, `maruti-baleno-nexa-blue.webp`, `maruti-ertiga-splendid-silver.webp`, `maruti-fronx-arctic-white.webp`, `maruti-swift-fire-red.webp`, `maruti-xl6-grandeur-grey.webp`, `renault-triber-metal-mustard.webp`, `toyota-fortuner-white.webp`, `toyota-innova-crysta-white.webp`, `toyota-innova-white.webp`) and copied `maruti-swift-fire-red.webp` -> `public/images/services/service-selfdrive.webp`.
+  - Left 5 byte-identical `(1).webp` copies in `incoming images/cars/` untouched.
+- **Code updates**:
+  - `src/lib/ameena-assets.ts`: enabled `available: true`, `width: 1920`, `height: 1200`, `fit: "cover"` for `SERVICE_ASSETS.selfdrive` and the 10 matching `FLEET_ASSETS` entries (powering 13/35 fleet listings, homepage Self-Drive tile + 3 featured cards, `/services/self-drive`, and `/enquiry`).
+  - `src/styles.css`: removed inner placeholder padding on `.rb-vehicle-photo` and `.rb-detail-photo` when an actual `<img>` is rendered (`:has(> .rb-vehicle-img)` / `:has(> .rb-detail-img)`) and added translucent paper pills behind `.rb-photo-caption`.
+- **Verification**: `bunx tsc --noEmit` (exit `0`), `bun run lint` (exit `0`), `bun run test` (`39/39` passed), `NITRO_PRESET=node-server bun run build` (exit `0`), and live Chromium verification on `http://127.0.0.1:4173/` (`0` console errors, `0` broken images).
+
 Append each milestone: date, scope, baseline/commit, changed files, commands and real results, screenshot paths, significant defects, decisions/assumptions, open blockers, next action. Never log commercial rates or private customer data.
